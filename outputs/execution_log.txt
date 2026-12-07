@@ -1,0 +1,13 @@
+Dataset total (unik): 847 | Train (80%): 677 | Test (20%): 170
+Distribusi Test: {'Negatif': 65, 'Netral': 61, 'Positif': 44}
+----------------------------------------------------------------------------------------
+[Naive Bayes] Test Acc=0.4824 | Macro-P=0.5129 | Macro-R=0.4605 | Macro-F1=0.4515 | CV-F1=0.5229+/-0.0396
+[SVM (LinearSVC)] Test Acc=0.6294 | Macro-P=0.6237 | Macro-R=0.6210 | Macro-F1=0.6201 | CV-F1=0.5310+/-0.0122
+[Logistic Regression] Test Acc=0.6059 | Macro-P=0.6237 | Macro-R=0.5900 | Macro-F1=0.5942 | CV-F1=0.5808+/-0.0256
+[SVM (LinearSVC + balanced)] Acc=0.6176 | Macro-R=0.6107 | Macro-F1=0.6086
+[Logistic Regression + balanced] Acc=0.6176 | Macro-R=0.6129 | Macro-F1=0.6132
+----------------------------------------------------------------------------------------
+Model Terbaik (Macro F1): SVM (LinearSVC)
+Ukuran Kosakata TF-IDF (fit hanya X_train): 1312 fitur
+Baseline Majority Class (Negatif): 0.3824
+Breakdown Error Model Terbaik: {'Negasi Kompleks': 15, 'Ambiguitas Semantik & Konteks Domain': 13, 'Bahasa Gaul / Singkatan Medsos': 13, 'Teks Pendek / Pertanyaan Minim Konteks': 12, 'Kalimat Kontras / Ambivalen': 8, 'Sarkasme / Ironi': 2}

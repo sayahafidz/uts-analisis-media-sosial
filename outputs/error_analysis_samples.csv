@@ -1,0 +1,13 @@
+model,status,comment_id,text_raw_anonymized,text_clean,label_actual,label_predicted,kategori_analisis
+Naive Bayes,Benar,UgytBV4mZ6HYYjVRsB94AaABAg,"Yang udah dapetin cuan dari claude ai, gabung sini",dapetin untung claude ai gabung,Netral,Netral,Prediksi Tepat
+Naive Bayes,Benar,UgxkXxfCx7u2i6l5zLN4AaABAg,"ga harus kerja keras, kerja cerdas supaya bisa jalan jalan",tidak keras cerdas jalan jalan,Negatif,Negatif,Prediksi Tepat
+Naive Bayes,Salah,UgyAah938MjUD6hCusR4AaABAg,"Grok, Claude, chatgpt, meta gak bisa chatting 24 jam",grok claude chatgpt meta tidak chatting jam,Negatif,Netral,Negasi Kompleks
+Naive Bayes,Salah,UgyiCOir5MtdSJFuCy94AaABAg,kalo AI buat edit foto/video jadi sekelas hp flagship apa bang?,ai edit foto video kelas hp flagship,Netral,Negatif,Teks Pendek / Pertanyaan Minim Konteks
+SVM (LinearSVC),Benar,UgyFWCjdhpyP4tlsJrl4AaABAg,apakah masih work prompt nya? dan apakah ada part 2 nya?,work prompt part,Netral,Netral,Prediksi Tepat
+SVM (LinearSVC),Benar,UgxThml7zL-qsP1K2Wd4AaABAg,jangan pemikiran bersaing eengan Ai kayak Manusiamaja Ai kau buat😮😮😮.,jangan pikir saing eengan ai kayak manusiamaja ai kau,Negatif,Negatif,Prediksi Tepat
+SVM (LinearSVC),Salah,Ugzd1w11bAmWiyI1OSB4AaABAg,"Betol gue bikin promt sendiri,gue bikin alter ego di ai",betol promt alter ego ai,Negatif,Netral,Bahasa Gaul / Singkatan Medsos
+SVM (LinearSVC),Salah,UgyV7emltT8le-5HDwN4AaABAg.AVlgtbZW5f8AXNe6kUgFwo,kalau baru pertama kali belajar bertani pun kita tanya AI.... 😅,ajar tan ai canggung,Netral,Negatif,Ambiguitas Semantik & Konteks Domain
+Logistic Regression,Benar,UgwWCiFhFyatsDKHfy54AaABAg,claude dan perplexity sesuai kebutuhan sesuai pemahanam gw,claude perplexity sesuai butuh sesuai pemahanam,Netral,Netral,Prediksi Tepat
+Logistic Regression,Benar,Ugz_NPt_eOPzUAGi9-p4AaABAg.A_hJGdeYDLdA_mpaBPqWS4,Masih work kak apalagi dengan gemini yang update terbaru sekarang ini😊,work gemini update baru senang,Positif,Positif,Prediksi Tepat
+Logistic Regression,Salah,UgxD7vuzv6JyuPLtj4B4AaABAg,Ai yg Bagus Buat Bacain E Book dan Jelasin dengan Detail apa ya ?,ai bagus bacain book jelasin detail,Netral,Positif,Bahasa Gaul / Singkatan Medsos
+Logistic Regression,Salah,UgxQb9IWY6tfRranzmF4AaABAg,Terutama para designer/arsitek. Yg masih jual mahal. Langganan gpt pro saja anda sudah lewat,designer arsitek jual mahal langgan chatgpt pro,Positif,Netral,Bahasa Gaul / Singkatan Medsos

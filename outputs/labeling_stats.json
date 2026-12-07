@@ -1,0 +1,40 @@
+{
+  "total_labeled": 847,
+  "lexicon_source": "InSet Lexicon (Koto & Rahmaningtyas, 2017) + Domain AI/Kampus/Kerja Extension",
+  "lexicon_vocab_size": 8423,
+  "threshold_positive": ">= 1.5",
+  "threshold_negative": "<= -1.5",
+  "manual_audited_samples": 95,
+  "manual_label_changes": 28,
+  "agreement_lexicon_vs_final": 0.9669,
+  "cohens_kappa_lexicon_vs_final": 0.9498,
+  "audited_subset_agreement": 0.7053,
+  "audited_subset_kappa": 0.486,
+  "distribution_final_counts": {
+    "Negatif": 323,
+    "Netral": 302,
+    "Positif": 222
+  },
+  "distribution_final_percent": {
+    "Negatif": 38.13,
+    "Netral": 35.66,
+    "Positif": 26.21
+  },
+  "distribution_by_aspect": {
+    "Dunia Kerja": {
+      "Negatif": 194,
+      "Netral": 190,
+      "Positif": 151
+    },
+    "Kampus": {
+      "Negatif": 18,
+      "Netral": 25,
+      "Positif": 19
+    },
+    "Kampus & Kerja": {
+      "Negatif": 111,
+      "Netral": 87,
+      "Positif": 52
+    }
+  }
+}

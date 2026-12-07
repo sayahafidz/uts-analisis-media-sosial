@@ -1,0 +1,345 @@
+{
+  "dataset_total": 847,
+  "train_size": 677,
+  "test_size": 170,
+  "tfidf_vocab_size_train": 1312,
+  "majority_class_name": "Negatif",
+  "majority_class_baseline_accuracy": 0.3824,
+  "best_model_by_macro_f1": "SVM (LinearSVC)",
+  "class_labels_order": [
+    "Negatif",
+    "Netral",
+    "Positif"
+  ],
+  "models": {
+    "Naive Bayes": {
+      "cv_5fold": {
+        "accuracy_mean": 0.5407,
+        "accuracy_std": 0.0414,
+        "macro_f1_mean": 0.5229,
+        "macro_f1_std": 0.0396
+      },
+      "test": {
+        "accuracy": 0.4824,
+        "macro_precision": 0.5129,
+        "macro_recall": 0.4605,
+        "macro_f1": 0.4515,
+        "weighted_f1": 0.4571
+      },
+      "per_class": {
+        "Negatif": {
+          "precision": 0.4857,
+          "recall": 0.7846,
+          "f1_score": 0.6,
+          "support": 65
+        },
+        "Netral": {
+          "precision": 0.3864,
+          "recall": 0.2787,
+          "f1_score": 0.3238,
+          "support": 61
+        },
+        "Positif": {
+          "precision": 0.6667,
+          "recall": 0.3182,
+          "f1_score": 0.4308,
+          "support": 44
+        }
+      },
+      "confusion_matrix": [
+        [
+          51,
+          13,
+          1
+        ],
+        [
+          38,
+          17,
+          6
+        ],
+        [
+          16,
+          14,
+          14
+        ]
+      ]
+    },
+    "SVM (LinearSVC)": {
+      "cv_5fold": {
+        "accuracy_mean": 0.5332,
+        "accuracy_std": 0.0112,
+        "macro_f1_mean": 0.531,
+        "macro_f1_std": 0.0122
+      },
+      "test": {
+        "accuracy": 0.6294,
+        "macro_precision": 0.6237,
+        "macro_recall": 0.621,
+        "macro_f1": 0.6201,
+        "weighted_f1": 0.6259
+      },
+      "per_class": {
+        "Negatif": {
+          "precision": 0.6533,
+          "recall": 0.7538,
+          "f1_score": 0.7,
+          "support": 65
+        },
+        "Netral": {
+          "precision": 0.6226,
+          "recall": 0.541,
+          "f1_score": 0.5789,
+          "support": 61
+        },
+        "Positif": {
+          "precision": 0.5952,
+          "recall": 0.5682,
+          "f1_score": 0.5814,
+          "support": 44
+        }
+      },
+      "confusion_matrix": [
+        [
+          49,
+          11,
+          5
+        ],
+        [
+          16,
+          33,
+          12
+        ],
+        [
+          10,
+          9,
+          25
+        ]
+      ]
+    },
+    "Logistic Regression": {
+      "cv_5fold": {
+        "accuracy_mean": 0.5879,
+        "accuracy_std": 0.0235,
+        "macro_f1_mean": 0.5808,
+        "macro_f1_std": 0.0256
+      },
+      "test": {
+        "accuracy": 0.6059,
+        "macro_precision": 0.6237,
+        "macro_recall": 0.59,
+        "macro_f1": 0.5942,
+        "weighted_f1": 0.5986
+      },
+      "per_class": {
+        "Negatif": {
+          "precision": 0.5862,
+          "recall": 0.7846,
+          "f1_score": 0.6711,
+          "support": 65
+        },
+        "Netral": {
+          "precision": 0.5849,
+          "recall": 0.5082,
+          "f1_score": 0.5439,
+          "support": 61
+        },
+        "Positif": {
+          "precision": 0.7,
+          "recall": 0.4773,
+          "f1_score": 0.5676,
+          "support": 44
+        }
+      },
+      "confusion_matrix": [
+        [
+          51,
+          12,
+          2
+        ],
+        [
+          23,
+          31,
+          7
+        ],
+        [
+          13,
+          10,
+          21
+        ]
+      ]
+    }
+  },
+  "balanced_weight_experiment": {
+    "SVM (LinearSVC + balanced)": {
+      "accuracy": 0.6176,
+      "macro_recall": 0.6107,
+      "macro_f1": 0.6086
+    },
+    "Logistic Regression + balanced": {
+      "accuracy": 0.6176,
+      "macro_recall": 0.6129,
+      "macro_f1": 0.6132
+    }
+  },
+  "top_features_source_model": "SVM (LinearSVC)",
+  "top_features_per_class": {
+    "Negatif": [
+      {
+        "term": "butuh",
+        "weight": 1.8473
+      },
+      {
+        "term": "tidak",
+        "weight": 1.6246
+      },
+      {
+        "term": "bahaya",
+        "weight": 1.524
+      },
+      {
+        "term": "fitnah",
+        "weight": 1.4778
+      },
+      {
+        "term": "demo",
+        "weight": 1.2704
+      },
+      {
+        "term": "takut",
+        "weight": 1.2292
+      },
+      {
+        "term": "hapus",
+        "weight": 1.2277
+      },
+      {
+        "term": "canggung",
+        "weight": 1.1964
+      },
+      {
+        "term": "kosong",
+        "weight": 1.1862
+      },
+      {
+        "term": "air",
+        "weight": 1.1643
+      },
+      {
+        "term": "ajak",
+        "weight": 1.1605
+      },
+      {
+        "term": "bangun",
+        "weight": 1.1562
+      }
+    ],
+    "Netral": [
+      {
+        "term": "buka",
+        "weight": 1.4758
+      },
+      {
+        "term": "bingung",
+        "weight": 1.3867
+      },
+      {
+        "term": "nol",
+        "weight": 1.349
+      },
+      {
+        "term": "bodoh",
+        "weight": 1.2891
+      },
+      {
+        "term": "mksdnya",
+        "weight": 1.055
+      },
+      {
+        "term": "lebih buruk",
+        "weight": 1.0284
+      },
+      {
+        "term": "ancam",
+        "weight": 1.0224
+      },
+      {
+        "term": "sangat tuju",
+        "weight": 0.9783
+      },
+      {
+        "term": "ulang",
+        "weight": 0.9682
+      },
+      {
+        "term": "bicara",
+        "weight": 0.9402
+      },
+      {
+        "term": "presiden",
+        "weight": 0.9395
+      },
+      {
+        "term": "meta ai",
+        "weight": 0.9035
+      }
+    ],
+    "Positif": [
+      {
+        "term": "senang",
+        "weight": 2.5615
+      },
+      {
+        "term": "bagus",
+        "weight": 1.9712
+      },
+      {
+        "term": "tertawa",
+        "weight": 1.8996
+      },
+      {
+        "term": "bantu",
+        "weight": 1.6829
+      },
+      {
+        "term": "dukung",
+        "weight": 1.4593
+      },
+      {
+        "term": "tertawa tertawa",
+        "weight": 1.3448
+      },
+      {
+        "term": "pasang",
+        "weight": 1.3139
+      },
+      {
+        "term": "otomatis",
+        "weight": 1.2966
+      },
+      {
+        "term": "suka",
+        "weight": 1.2082
+      },
+      {
+        "term": "ajar",
+        "weight": 1.2052
+      },
+      {
+        "term": "enak",
+        "weight": 1.2051
+      },
+      {
+        "term": "budak",
+        "weight": 1.1896
+      }
+    ]
+  },
+  "best_model_error_breakdown": {
+    "Negasi Kompleks": 15,
+    "Ambiguitas Semantik & Konteks Domain": 13,
+    "Bahasa Gaul / Singkatan Medsos": 13,
+    "Teks Pendek / Pertanyaan Minim Konteks": 12,
+    "Kalimat Kontras / Ambivalen": 8,
+    "Sarkasme / Ironi": 2
+  }
+}

@@ -1,0 +1,15 @@
+yt-dlp
+youtube-comment-downloader
+requests
+pandas
+numpy
+scikit-learn
+PySastrawi
+matplotlib
+seaborn
+jupyter
+nbconvert
+ipykernel
+weasyprint
+python-pptx
+Pillow

@@ -1,0 +1,30 @@
+{
+  "collection_date": "2026-12-07",
+  "window_start": "2026-06-07",
+  "window_end": "2026-12-07",
+  "queries_count": 9,
+  "candidate_videos_found": 62,
+  "videos_scraped": 35,
+  "videos_with_valid_comments": 30,
+  "raw_comments_fetched": 1799,
+  "dropped_out_of_date_range": 707,
+  "dropped_empty_or_url_only": 0,
+  "dropped_too_short_or_non_id": 213,
+  "dropped_duplicate_id": 0,
+  "dropped_duplicate_text": 4,
+  "final_unique_comments": 875,
+  "monthly_distribution": {
+    "2026-06": 103,
+    "2026-07": 90,
+    "2026-08": 196,
+    "2026-09": 130,
+    "2026-10": 190,
+    "2026-11": 155,
+    "2026-12": 11
+  },
+  "aspect_distribution": {
+    "Dunia Kerja": 555,
+    "Kampus & Kerja": 252,
+    "Kampus": 68
+  }
+}

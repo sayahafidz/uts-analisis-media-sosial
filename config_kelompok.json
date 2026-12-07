@@ -1,0 +1,56 @@
+{
+  "institusi": "Universitas Siber Asia",
+  "fakultas_prodi": "Program Studi Sistem Informasi PJJ S1",
+  "mata_kuliah": "Analisis Media Sosial",
+  "semester": "Ganjil Tahun Ajaran 2026/2027",
+  "kelas": "[ISI KELAS: SI701 / SI702 / SI703]",
+  "dosen_pengampu": "Abdul Azzam Ajhari, S.Kom., M.Kom.",
+  "tanggal_pengumpulan": "20 Desember 2026",
+  "nama_kelompok": "[ISI NAMA KELOMPOK, mis. Kelompok 3]",
+  "judul_proyek": "Analisis Sentimen Persepsi Publik Indonesia terhadap Penggunaan AI Generatif di Kampus dan Tempat Kerja pada Komentar YouTube",
+  "topik_pilihan": "Topik 2 — Penggunaan AI Generatif di Kampus atau Tempat Kerja",
+  "rentang_waktu_data": "7 Juni 2026 – 7 Desember 2026 (6 Bulan Terakhir)",
+  "anggota": [
+    {
+      "urutan": 1,
+      "nama": "[Nama Anggota 1 — Ketua Kelompok]",
+      "nim": "[NIM Anggota 1]",
+      "peran": "Ketua Kelompok & Data Engineer",
+      "tanggung_jawab": "Perumusan masalah, konsep text mining (Soal 1), pengumpulan data YouTube, deduplikasi, dan anonimisasi PII (Soal 2).",
+      "bagian_presentasi": "Menit 00:00 – 03:30 (Pendahuluan, Soal 1, dan Soal 2)"
+    },
+    {
+      "urutan": 2,
+      "nama": "[Nama Anggota 2]",
+      "nim": "[NIM Anggota 2]",
+      "peran": "NLP & Preprocessing Specialist",
+      "tanggung_jawab": "Perancangan pipeline preprocessing teks Bahasa Indonesia, kamus slang/singkatan media sosial, selective stopword & stemming Sastrawi, serta analisis informasi hilang (Soal 3).",
+      "bagian_presentasi": "Menit 03:30 – 06:30 (Tahapan Preprocessing & Analisis Informasi Hilang — Soal 3)"
+    },
+    {
+      "urutan": 3,
+      "nama": "[Nama Anggota 3]",
+      "nim": "[NIM Anggota 3]",
+      "peran": "Machine Learning & Modeling Engineer",
+      "tanggung_jawab": "Pedoman pelabelan sentimen 3 kelas (InSet Lexicon + kurasi kontekstual), ekstraksi fitur TF-IDF, pelatihan Naive Bayes, SVM, dan Logistic Regression bebas data leakage (Soal 4).",
+      "bagian_presentasi": "Menit 06:30 – 09:45 (Pelabelan, TF-IDF, Pemodelan, & Anti-Leakage — Soal 4)"
+    },
+    {
+      "urutan": 4,
+      "nama": "[Nama Anggota 4]",
+      "nim": "[NIM Anggota 4]",
+      "peran": "Evaluator, Data Analyst & Report Lead",
+      "tanggung_jawab": "Evaluasi metrik lengkap, confusion matrix, error analysis (sarkasme & slang), perumusan insight & rekomendasi, serta penyusunan laporan PDF dan slide presentasi (Soal 5).",
+      "bagian_presentasi": "Menit 09:45 – 13:15 (Evaluasi Model, Insight, Rekomendasi & Penutup — Soal 5)"
+    }
+  ],
+  "pernyataan_ai": {
+    "alat_yang_digunakan": "Asisten AI generatif (Gemini / LLM)",
+    "tujuan_penggunaan": [
+      "Membantu perancangan struktur pipeline Python (scraping YouTube, preprocessing Sastrawi, scikit-learn Pipeline, dan pembangkitan laporan/presentasi).",
+      "Membantu debugging error teknis, penulisan regex anonimisasi PII, dan penyusunan contoh kalimat uji preprocessing.",
+      "Membantu penyuntingan struktur bahasa akademis dan tata letak dokumen laporan."
+    ],
+    "verifikasi_mandiri": "Seluruh skrip dijalankan dan diverifikasi langsung pada data komentar publik YouTube nyata periode 7 Juni – 7 Desember 2026; seluruh angka metrik, confusion matrix, dan contoh prediksi pada laporan diambil langsung dari keluaran program; serta setiap anggota memahami dan siap menjelaskan bagian kode serta analisis masing-masing saat presentasi."
+  }
+}

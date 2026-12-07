@@ -1,0 +1,1149 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Laporan UTS Analisis Media Sosial - [ISI NAMA KELOMPOK, mis. Kelompok 3]</title>
+<style>
+  @page {
+    size: A4;
+    margin: 2.0cm 1.9cm 2.1cm 1.9cm;
+    @top-left {
+      content: "UTS Analisis Media Sosial — Universitas Siber Asia";
+      font-family: "DejaVu Sans", sans-serif;
+      font-size: 8pt;
+      color: #64748b;
+    }
+    @top-right {
+      content: "Topik 2: AI Generatif di Kampus & Tempat Kerja";
+      font-family: "DejaVu Sans", sans-serif;
+      font-size: 8pt;
+      color: #64748b;
+    }
+    @bottom-left {
+      content: "[ISI NAMA KELOMPOK, mis. Kelompok 3] | [ISI KELAS: SI701 / SI702 / SI703]";
+      font-family: "DejaVu Sans", sans-serif;
+      font-size: 8pt;
+      color: #64748b;
+    }
+    @bottom-right {
+      content: "Halaman " counter(page) " dari " counter(pages);
+      font-family: "DejaVu Sans", sans-serif;
+      font-size: 8pt;
+      color: #334155;
+      font-weight: bold;
+    }
+  }
+  @page :first {
+    @top-left { content: none; }
+    @top-right { content: none; }
+    @bottom-left { content: none; }
+    @bottom-right { content: none; }
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family: "DejaVu Sans", "Liberation Sans", sans-serif;
+    font-size: 9.6pt;
+    line-height: 1.52;
+    color: #1e293b;
+    margin: 0;
+    padding: 0;
+  }
+  /* Cover Page */
+  .cover {
+    page-break-after: always;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 25.2cm;
+    border: 1.5pt solid #1e3a5f;
+    padding: 1.5cm 1.4cm;
+    background: linear-gradient(180deg, #f8fafc 0%, #ffffff 35%, #f1f5f9 100%);
+  }
+  .cover-header {
+    text-align: center;
+    border-bottom: 2.5pt solid #1e3a5f;
+    padding-bottom: 14pt;
+  }
+  .uni-name {
+    font-size: 16pt;
+    font-weight: bold;
+    color: #1e3a5f;
+    letter-spacing: 0.6pt;
+    margin: 0;
+  }
+  .prodi-name {
+    font-size: 10.5pt;
+    color: #334155;
+    margin: 4pt 0 0 0;
+  }
+  .cover-title-box {
+    text-align: center;
+    margin: 24pt 0;
+    padding: 18pt 14pt;
+    background: #ffffff;
+    border-left: 5pt solid #0f766e;
+    border-right: 5pt solid #0f766e;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+  }
+  .cover-kicker {
+    font-size: 10pt;
+    font-weight: bold;
+    color: #0f766e;
+    text-transform: uppercase;
+    letter-spacing: 1.2pt;
+    margin-bottom: 8pt;
+  }
+  .cover-title {
+    font-size: 15.5pt;
+    font-weight: bold;
+    color: #0f172a;
+    line-height: 1.35;
+    margin: 0;
+  }
+  .cover-subtitle {
+    font-size: 10pt;
+    color: #475569;
+    margin-top: 8pt;
+  }
+  .meta-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 10pt 0;
+    background: #ffffff;
+  }
+  .meta-table td {
+    padding: 6.5pt 10pt;
+    border: 0.7pt solid #cbd5e1;
+    font-size: 9.5pt;
+  }
+  .meta-table td.lbl {
+    width: 34%;
+    background: #e2e8f0;
+    font-weight: bold;
+    color: #1e293b;
+  }
+  .cover-footer {
+    text-align: center;
+    font-size: 9.5pt;
+    color: #334155;
+    border-top: 1.5pt solid #1e3a5f;
+    padding-top: 10pt;
+  }
+
+  /* Headings */
+  h1 {
+    font-size: 13.5pt;
+    color: #1e3a5f;
+    border-bottom: 2pt solid #1e3a5f;
+    padding-bottom: 4pt;
+    margin-top: 18pt;
+    margin-bottom: 8pt;
+    page-break-after: avoid;
+  }
+  h2 {
+    font-size: 11.2pt;
+    color: #0f766e;
+    margin-top: 13pt;
+    margin-bottom: 5pt;
+    border-left: 3.5pt solid #0f766e;
+    padding-left: 7pt;
+    page-break-after: avoid;
+  }
+  h3 {
+    font-size: 10pt;
+    color: #1e293b;
+    margin-top: 9pt;
+    margin-bottom: 3pt;
+    page-break-after: avoid;
+  }
+  p {
+    margin: 0 0 6.5pt 0;
+    text-align: justify;
+  }
+  ul, ol {
+    margin: 3pt 0 7pt 0;
+    padding-left: 16pt;
+  }
+  li {
+    margin-bottom: 2.5pt;
+    text-align: justify;
+  }
+
+  /* Boxes & Cards */
+  .callout {
+    background: #f0fdfa;
+    border: 0.8pt solid #99f6e4;
+    border-left: 4pt solid #0f766e;
+    padding: 8pt 10pt;
+    margin: 8pt 0;
+    border-radius: 2pt;
+    page-break-inside: avoid;
+  }
+  .callout-warn {
+    background: #fffbeb;
+    border: 0.8pt solid #fde68a;
+    border-left: 4pt solid #d97706;
+    padding: 8pt 10pt;
+    margin: 8pt 0;
+    page-break-inside: avoid;
+  }
+  .kpi-grid {
+    display: flex;
+    justify-content: space-between;
+    gap: 8pt;
+    margin: 8pt 0 10pt 0;
+    page-break-inside: avoid;
+  }
+  .kpi-card {
+    flex: 1;
+    border: 0.8pt solid #cbd5e1;
+    background: #f8fafc;
+    padding: 7pt 8pt;
+    text-align: center;
+    border-top: 3pt solid #1e3a5f;
+  }
+  .kpi-val {
+    font-size: 13pt;
+    font-weight: bold;
+    color: #1e3a5f;
+  }
+  .kpi-lbl {
+    font-size: 7.8pt;
+    color: #475569;
+    margin-top: 2pt;
+  }
+
+  /* Tables */
+  table.data-tbl {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 7pt 0 10pt 0;
+    font-size: 8.5pt;
+  }
+  table.data-tbl th {
+    background: #1e3a5f;
+    color: #ffffff;
+    padding: 5.5pt 6pt;
+    text-align: left;
+    border: 0.6pt solid #1e3a5f;
+    font-weight: bold;
+  }
+  table.data-tbl td {
+    padding: 4.5pt 6pt;
+    border: 0.6pt solid #cbd5e1;
+    vertical-align: top;
+  }
+  table.data-tbl tr:nth-child(even) {
+    background: #f8fafc;
+  }
+  table.data-tbl tr {
+    page-break-inside: avoid;
+  }
+  table.data-tbl tr.row-best {
+    background: #ecfdf5 !important;
+  }
+  .center { text-align: center !important; }
+  .muted { color: #64748b; font-size: 8pt; }
+  .small-txt { font-size: 7.8pt; line-height: 1.35; }
+  .mono { font-family: "DejaVu Sans Mono", monospace; font-size: 7.6pt; word-break: break-word; }
+  .badge-time {
+    display: inline-block;
+    margin-top: 3pt;
+    padding: 1.5pt 5pt;
+    background: #e0f2fe;
+    color: #0369a1;
+    border-radius: 3pt;
+    font-size: 7.5pt;
+    font-weight: bold;
+  }
+  .tag-pill {
+    display: inline-block;
+    padding: 1.5pt 4pt;
+    background: #f1f5f9;
+    border: 0.5pt solid #cbd5e1;
+    border-radius: 3pt;
+    font-size: 7.4pt;
+    font-weight: bold;
+    color: #334155;
+  }
+  .status-ok {
+    display: inline-block;
+    padding: 1.5pt 5pt;
+    background: #dcfce7;
+    color: #166534;
+    border-radius: 3pt;
+    font-weight: bold;
+    font-size: 7.5pt;
+  }
+  .status-err {
+    display: inline-block;
+    padding: 1.5pt 5pt;
+    background: #fee2e2;
+    color: #991b1b;
+    border-radius: 3pt;
+    font-weight: bold;
+    font-size: 7.5pt;
+  }
+
+  /* Figures */
+  .fig-box {
+    text-align: center;
+    margin: 9pt 0 11pt 0;
+    page-break-inside: avoid;
+  }
+  .fig-box img {
+    max-width: 100%;
+    height: auto;
+    border: 0.6pt solid #cbd5e1;
+  }
+  .fig-cap {
+    font-size: 8.2pt;
+    color: #475569;
+    font-style: italic;
+    margin-top: 4pt;
+  }
+
+  /* Code block */
+  pre.code-box {
+    background: #0f172a;
+    color: #e2e8f0;
+    padding: 8pt 10pt;
+    font-family: "DejaVu Sans Mono", monospace;
+    font-size: 7.4pt;
+    line-height: 1.38;
+    border-radius: 3pt;
+    white-space: pre-wrap;
+    word-break: break-word;
+    page-break-inside: avoid;
+    margin: 6pt 0 9pt 0;
+  }
+  .page-break { page-break-before: always; }
+</style>
+</head>
+<body>
+
+<!-- HALAMAN SAMPUL -->
+<div class="cover">
+  <div class="cover-header">
+    <p class="uni-name">UNIVERSITAS SIBER ASIA</p>
+    <p class="prodi-name">Program Studi Sistem Informasi PJJ S1 — Fakultas Ilmu Komputer</p>
+    <p class="prodi-name">Jl. RM. Harsono, Ragunan, Jakarta Selatan 12550</p>
+  </div>
+
+  <div class="cover-title-box">
+    <div class="cover-kicker">Laporan Ujian Tengah Semester (Project Based Test)</div>
+    <h1 class="cover-title" style="border:none; margin:0; padding:0; color:#0f172a;">Analisis Sentimen Persepsi Publik Indonesia terhadap Penggunaan AI Generatif di Kampus dan Tempat Kerja pada Komentar YouTube</h1>
+    <div class="cover-subtitle">Topik 2 — Penggunaan AI Generatif di Kampus atau Tempat Kerja &bull; Periode Data: 7 Juni 2026 – 7 Desember 2026 (6 Bulan Terakhir)</div>
+  </div>
+
+  <table class="meta-table">
+    <tr><td class="lbl">Mata Kuliah</td><td>Analisis Media Sosial</td></tr>
+    <tr><td class="lbl">Semester / Tahun Ajaran</td><td>Ganjil Tahun Ajaran 2026/2027</td></tr>
+    <tr><td class="lbl">Kelas</td><td><strong>[ISI KELAS: SI701 / SI702 / SI703]</strong></td></tr>
+    <tr><td class="lbl">Dosen Pengampu</td><td>Abdul Azzam Ajhari, S.Kom., M.Kom.</td></tr>
+    <tr><td class="lbl">Kelompok</td><td><strong>[ISI NAMA KELOMPOK, mis. Kelompok 3]</strong> (Maksimal 4 Mahasiswa)</td></tr>
+    <tr><td class="lbl">Batas Pengumpulan</td><td>20 Desember 2026 melalui LMS</td></tr>
+  </table>
+
+  <div class="cover-footer">
+    <strong>Disusun oleh [ISI NAMA KELOMPOK, mis. Kelompok 3]</strong><br>
+    Seluruh pengujian dilakukan pada data komentar publik teranonimkan dengan mematuhi etika riset media sosial dan privasi data.
+  </div>
+</div>
+
+<!-- BAGIAN 1: IDENTITAS KELOMPOK & PERNYATAAN AI -->
+<h1>1. Identitas Kelompok, Kontribusi Anggota, dan Pernyataan Penggunaan AI</h1>
+<p>Proyek UTS ini dikerjakan secara kolaboratif oleh 4 mahasiswa dengan pembagian peran teknis dan presentasi yang jelas sejak awal proyek, sehingga setiap anggota bertanggung jawab penuh terhadap implementasi kode, validasi hasil, dan pemaparan saat video presentasi (10–15 menit).</p>
+
+<table class="data-tbl">
+  <thead>
+    <tr>
+      <th class="center" style="width:5%;">No</th>
+      <th style="width:24%;">Nama &amp; NIM</th>
+      <th style="width:21%;">Peran Kelompok</th>
+      <th style="width:50%;">Kontribusi Teknis &amp; Pembagian Presentasi</th>
+    </tr>
+  </thead>
+  <tbody>
+    
+        <tr>
+          <td class="center">1</td>
+          <td><strong>[Nama Anggota 1 — Ketua Kelompok]</strong><br><span class="muted">NIM: [NIM Anggota 1]</span></td>
+          <td><strong>Ketua Kelompok &amp; Data Engineer</strong></td>
+          <td>Perumusan masalah, konsep text mining (Soal 1), pengumpulan data YouTube, deduplikasi, dan anonimisasi PII (Soal 2).<br><span class="badge-time">Presentasi: Menit 00:00 – 03:30 (Pendahuluan, Soal 1, dan Soal 2)</span></td>
+        </tr>
+        <tr>
+          <td class="center">2</td>
+          <td><strong>[Nama Anggota 2]</strong><br><span class="muted">NIM: [NIM Anggota 2]</span></td>
+          <td><strong>NLP &amp; Preprocessing Specialist</strong></td>
+          <td>Perancangan pipeline preprocessing teks Bahasa Indonesia, kamus slang/singkatan media sosial, selective stopword &amp; stemming Sastrawi, serta analisis informasi hilang (Soal 3).<br><span class="badge-time">Presentasi: Menit 03:30 – 06:30 (Tahapan Preprocessing &amp; Analisis Informasi Hilang — Soal 3)</span></td>
+        </tr>
+        <tr>
+          <td class="center">3</td>
+          <td><strong>[Nama Anggota 3]</strong><br><span class="muted">NIM: [NIM Anggota 3]</span></td>
+          <td><strong>Machine Learning &amp; Modeling Engineer</strong></td>
+          <td>Pedoman pelabelan sentimen 3 kelas (InSet Lexicon + kurasi kontekstual), ekstraksi fitur TF-IDF, pelatihan Naive Bayes, SVM, dan Logistic Regression bebas data leakage (Soal 4).<br><span class="badge-time">Presentasi: Menit 06:30 – 09:45 (Pelabelan, TF-IDF, Pemodelan, &amp; Anti-Leakage — Soal 4)</span></td>
+        </tr>
+        <tr>
+          <td class="center">4</td>
+          <td><strong>[Nama Anggota 4]</strong><br><span class="muted">NIM: [NIM Anggota 4]</span></td>
+          <td><strong>Evaluator, Data Analyst &amp; Report Lead</strong></td>
+          <td>Evaluasi metrik lengkap, confusion matrix, error analysis (sarkasme &amp; slang), perumusan insight &amp; rekomendasi, serta penyusunan laporan PDF dan slide presentasi (Soal 5).<br><span class="badge-time">Presentasi: Menit 09:45 – 13:15 (Evaluasi Model, Insight, Rekomendasi &amp; Penutup — Soal 5)</span></td>
+        </tr>
+  </tbody>
+</table>
+
+<div class="callout">
+  <strong>Pernyataan Penggunaan Alat AI (Sesuai Ketentuan Ujian):</strong>
+  <p style="margin-top:4pt;">Kelompok menyatakan secara transparan bahwa dalam penyusunan proyek ini digunakan bantuan alat AI generatif (<strong>Asisten AI generatif (Gemini / LLM)</strong>) secara terbatas sebagai asisten belajar dan produktivitas rekayasa perangkat lunak dengan rincian:</p>
+  <ul><li>Membantu perancangan struktur pipeline Python (scraping YouTube, preprocessing Sastrawi, scikit-learn Pipeline, dan pembangkitan laporan/presentasi).</li><li>Membantu debugging error teknis, penulisan regex anonimisasi PII, dan penyusunan contoh kalimat uji preprocessing.</li><li>Membantu penyuntingan struktur bahasa akademis dan tata letak dokumen laporan.</li></ul>
+  <p style="margin-bottom:0;"><strong>Verifikasi Kemandirian:</strong> Seluruh skrip dijalankan dan diverifikasi langsung pada data komentar publik YouTube nyata periode 7 Juni – 7 Desember 2026; seluruh angka metrik, confusion matrix, dan contoh prediksi pada laporan diambil langsung dari keluaran program; serta setiap anggota memahami dan siap menjelaskan bagian kode serta analisis masing-masing saat presentasi.</p>
+</div>
+
+<!-- BAGIAN 2: PENDAHULUAN DAN PERMASALAHAN -->
+<h1>2. Pendahuluan dan Permasalahan</h1>
+<p>Perkembangan pesat kecerdasan buatan generatif (<em>Generative AI</em>) seperti ChatGPT, Gemini, dan Claude sepanjang tahun 2025 hingga 2026 telah mengubah secara mendasar cara mahasiswa belajar di perguruan tinggi serta cara pekerja menyelesaikan tugas profesional di tempat kerja. Di satu sisi, AI generatif mempercepat penulisan kode, penyusunan ringkasan riset, analisis data, hingga otomasi alur kerja kantor. Di sisi lain, muncul kekhawatiran serius terkait ketergantungan kognitif mahasiswa, pelanggaran integritas akademik (plagiarisme terselubung), halusinasi informasi, kebocoran data korporat, serta ancaman disrupsi lapangan kerja.</p>
+
+<div class="kpi-grid">
+  <div class="kpi-card"><div class="kpi-val">875</div><div class="kpi-lbl">Komentar Unik Terkumpul (6 Bln)</div></div>
+  <div class="kpi-card"><div class="kpi-val">847</div><div class="kpi-lbl">Data Bersih Siap Model</div></div>
+  <div class="kpi-card"><div class="kpi-val">1312</div><div class="kpi-lbl">Fitur TF-IDF (Fit X_train)</div></div>
+  <div class="kpi-card"><div class="kpi-val">62.01%</div><div class="kpi-lbl">Macro F1 Terbaik (SVM (LinearSVC))</div></div>
+</div>
+
+<p>Melalui pendekatan <em>text mining</em> dan <em>supervised machine learning</em> pada 847 komentar publik YouTube berbahasa Indonesia periode <strong>2026-06-07</strong> sampai <strong>2026-12-07</strong>, proyek ini menjawab permasalahan utama: <em>bagaimana percakapan publik di media sosial dapat dikumpulkan secara etis, diproses dengan pipeline NLP Bahasa Indonesia, dimodelkan menggunakan TF-IDF, dan dievaluasi untuk menghasilkan rekomendasi strategis bagi dunia kampus dan tempat kerja?</em></p>
+
+<!-- BAGIAN 3: JAWABAN SELURUH SOAL -->
+<h1 class="page-break">3. Jawaban Soal 1 — Perumusan Masalah dan Konsep Dasar (15 Poin)</h1>
+
+<h2>3.1 Latar Belakang dan Alasan Pemilihan Isu</h2>
+<p>Topik <strong>Penggunaan AI Generatif di Kampus dan Tempat Kerja (Topik 2)</strong> dipilih karena relevansinya yang sangat tinggi bagi mahasiswa Sistem Informasi PJJ sekaligus angkatan kerja digital di Indonesia pada penghujung tahun 2026. Berdasarkan kajian internasional Organisasi Buruh Internasional (ILO, 2025) yang ramai didiskusikan di ruang publik Indonesia, sekitar <strong>21,7% pekerjaan</strong> memiliki tingkat paparan langsung terhadap AI generatif, di mana sebagian tugas administratif, pemrograman dasar, dan layanan pelanggan mulai dibantu atau ditransformasikan oleh agen AI. Di lingkungan kampus, survei dan diskusi akademik menunjukkan fenomena dua sisi: mahasiswa terbantu memahami materi kompleks dan menyusun draf ide, namun dosen menghadapi tantangan baru dalam menjaga orisinalitas tugas, skripsi, serta daya pikir kritis.</p>
+<p>Diskusi publik mengenai isu ini berlangsung sangat aktif di kolom komentar YouTube Indonesia, karena platform tersebut menjadi ruang bertemunya sudut pandang mahasiswa, dosen, praktisi IT, pelaku UMKM, hingga pekerja kantoran yang berpotensi terdampak efisiensi otomasi. Analisis sentimen terhadap percakapan alami ini memberikan gambaran empiris mengenai keseimbangan antara optimisme produktivitas dan kecemasan disrupsi di masyarakat.</p>
+
+<h2>3.2 Pertanyaan Analisis</h2>
+<ol>
+  <li><strong>Distribusi Sentimen Publik:</strong> Bagaimana proporsi sentimen <em>Positif</em>, <em>Netral</em>, dan <em>Negatif</em> masyarakat Indonesia terhadap pemanfaatan AI generatif pada komentar YouTube periode 6 bulan terakhir (Juni–Desember 2026)?</li>
+  <li><strong>Perbandingan Konteks Kampus vs Tempat Kerja:</strong> Apakah terdapat perbedaan pola sentimen dan kata kunci dominan antara diskursus AI di lingkungan kampus/akademik dan di dunia kerja/profesi?</li>
+  <li><strong>Performa Klasifikasi TF-IDF:</strong> Di antara <em>Naive Bayes</em>, <em>Support Vector Machine (LinearSVC)</em>, dan <em>Logistic Regression</em> berbasis representasi TF-IDF, model manakah yang memberikan kinerja paling seimbang menurut metrik <em>Macro F1-Score</em>?</li>
+  <li><strong>Tantangan Bahasa Media Sosial:</strong> Jenis fenomena bahasa apa (negasi, bahasa gaul/singkatan, kalimat kontras, pertanyaan pendek, atau sarkasme) yang paling sering memicu kesalahan klasifikasi sentimen?</li>
+</ol>
+
+<h2>3.3 Keterkaitan Proyek dengan Text Mining dan Analisis Media Sosial</h2>
+<p>Proyek ini menerapkan siklus penuh <strong>Text Mining</strong> (penambangan teks tidak terstruktur menjadi representasi numerik terstruktur melalui normalisasi teks Bahasa Indonesia, pembobotan <em>Term Frequency–Inverse Document Frequency</em> / TF-IDF unigram-bigram, dan klasifikasi terawasi) yang dipadukan dengan prinsip <strong>Analisis Media Sosial</strong> (<em>social listening</em>, pemetaan isu berdasarkan aspek topik, pelacakan tren temporal bulanan, serta perlindungan privasi pengguna melalui anonimisasi data publik). Sebagaimana dijelaskan Liu (2012), analisis sentimen mengubah opini subjektif yang tersebar luas di platform sosial menjadi indikator kuantitatif untuk pengambilan keputusan.</p>
+
+<h2>3.4 Manfaat dan Batasan Analisis</h2>
+<ul>
+  <li><strong>Manfaat:</strong> Memberikan bukti empiris bagi pengelola perguruan tinggi untuk merancang pedoman etika AI yang realistis (bukan sekadar pelarangan), membantu perusahaan menyusun program <em>upskilling/reskilling</em> karyawan agar mengurangi kecemasan PHK, serta melatih mahasiswa memahami keterbatasan teknis NLP pada bahasa gaul Indonesia.</li>
+  <li><strong>Batasan:</strong> Analisis berfokus pada satu platform (kolom komentar YouTube berbahasa Indonesia) dalam jendela 6 bulan terakhir (7 Juni – 7 Desember 2026), menggunakan pelabelan semi-otomatis berbasis leksikon yang dikurasi sebagian (95 sampel audit), dan pemodelan berbasis TF-IDF tanpa arsitektur <em>deep learning</em> kontekstual seperti IndoBERT.</li>
+</ul>
+
+<!-- SOAL 2 -->
+<h1>4. Jawaban Soal 2 — Pengumpulan Data Media Sosial (15 Poin)</h1>
+
+<h2>4.1 Sumber Data, Metode Pengumpulan, Kata Kunci, dan Rentang Waktu</h2>
+<ul>
+  <li><strong>Sumber Data:</strong> Kolom komentar publik dari <strong>30 video YouTube berbahasa Indonesia</strong> yang aktif membahas pemanfaatan dan dampak AI generatif di kampus maupun dunia kerja.</li>
+  <li><strong>Metode Pengumpulan:</strong> Penemuan kandidat video menggunakan pustaka <code>yt-dlp</code> (mode <code>ytsearch</code> tanpa mengunduh berkas media) dan ekstraksi komentar publik secara otomatis menggunakan <code>youtube-comment-downloader</code> (diurutkan berdasarkan <code>SORT_BY_RECENT</code> agar komentar terbaru pada jendela 6 bulan dapat disaring secara akurat).</li>
+  <li><strong>Kata Kunci Pencarian (9 Kueri Seimbang Pro/Kontra/Diskusi):</strong> <em>"AI di kampus mahasiswa skripsi ChatGPT Indonesia"</em>, <em>"bahaya ketergantungan AI mahasiswa tugas kuliah"</em>, <em>"cara mahasiswa pakai ChatGPT AI untuk belajar kuliah"</em>, <em>"AI menggantikan pekerjaan dunia kerja Indonesia"</em>, <em>"manfaat AI untuk produktivitas kerja karyawan Indonesia"</em>, <em>"dampak AI generatif bagi pekerja dan mahasiswa Indonesia"</em>, <em>"ChatGPT Gemini mahasiswa dosen etika akademik"</em>, <em>"profesi terancam AI PHK dunia kerja Indonesia 2026"</em>, dan <em>"skill AI yang dibutuhkan dunia kerja Indonesia"</em>.</li>
+  <li><strong>Rentang Waktu Ketat 6 Bulan Terakhir:</strong> <strong>2026-06-07</strong> hingga <strong>2026-12-07</strong>. Sebanyak <strong>707 komentar</strong> di luar rentang tanggal tersebut langsung dibuang saat pengumpulan.</li>
+</ul>
+
+<table class="data-tbl">
+  <thead>
+    <tr>
+      <th class="center" style="width:4%;">No</th>
+      <th style="width:13%;">Video ID</th>
+      <th style="width:14%;">Aspek</th>
+      <th style="width:17%;">Channel</th>
+      <th style="width:42%;">Judul Video (Sampel 12 Terbesar)</th>
+      <th class="center" style="width:10%;">Komentar</th>
+    </tr>
+  </thead>
+  <tbody>
+    
+        <tr>
+          <td class="center">1</td>
+          <td class="mono">pX5b5Hj0Zwc</td>
+          <td>Kampus &amp; Kerja</td>
+          <td>Liputan6</td>
+          <td>Pencipta AI Menyesal Kembangkan Teknologi Tersebut, Peringatan Bahay...</td>
+          <td class="center"><strong>110</strong></td>
+        </tr>
+        <tr>
+          <td class="center">2</td>
+          <td class="mono">TO3NFnTmItc</td>
+          <td>Dunia Kerja</td>
+          <td>Edutektif</td>
+          <td>Penjelasan Semua Chat AI Sesuai Fungsi dan Kebutuhan</td>
+          <td class="center"><strong>110</strong></td>
+        </tr>
+        <tr>
+          <td class="center">3</td>
+          <td class="mono">Ub-IXoK48Zw</td>
+          <td>Dunia Kerja</td>
+          <td>Bennix</td>
+          <td>TEKNOLOGI AI HANCURKAN CHINA!! 12 JUTA SARJANA NGANGGUR, DUNIA HARUS...</td>
+          <td class="center"><strong>110</strong></td>
+        </tr>
+        <tr>
+          <td class="center">4</td>
+          <td class="mono">oZh7SpRN1sk</td>
+          <td>Dunia Kerja</td>
+          <td>Yugie Nugraha | AI for Business</td>
+          <td>Setup Lengkap Tim AI Gw — Dari Nol Sampai Bisa Bantu Kerja</td>
+          <td class="center"><strong>110</strong></td>
+        </tr>
+        <tr>
+          <td class="center">5</td>
+          <td class="mono">t2WmNcToB3I</td>
+          <td>Dunia Kerja</td>
+          <td>Sepulang Sekolah</td>
+          <td>Pekerja Latih Robot Untuk Gantikan Mereka! KIAMAT KERJA AI DIMULAI! ...</td>
+          <td class="center"><strong>110</strong></td>
+        </tr>
+        <tr>
+          <td class="center">6</td>
+          <td class="mono">xIpq4XdN7SY</td>
+          <td>Kampus &amp; Kerja</td>
+          <td>William Jakfar</td>
+          <td>10 Menit Paham Pakai Claude</td>
+          <td class="center"><strong>81</strong></td>
+        </tr>
+        <tr>
+          <td class="center">7</td>
+          <td class="mono">-xLRV9ebuMM</td>
+          <td>Dunia Kerja</td>
+          <td>Dr. Indrawan Nugroho</td>
+          <td>Malas tapi Produktif. Saatnya Pakai AI Agents.</td>
+          <td class="center"><strong>32</strong></td>
+        </tr>
+        <tr>
+          <td class="center">8</td>
+          <td class="mono">H4Tu7IFaUIQ</td>
+          <td>Dunia Kerja</td>
+          <td>Freddie Kashawan</td>
+          <td>Belajar AI dari Nol di 2025: Panduan Lengkap dalam 8 Menit! Panduan ...</td>
+          <td class="center"><strong>31</strong></td>
+        </tr>
+        <tr>
+          <td class="center">9</td>
+          <td class="mono">V3aL1tGQJgs</td>
+          <td>Kampus &amp; Kerja</td>
+          <td>Aurel Val</td>
+          <td>The phenomenon of AI technology, what impact will it have on the fut...</td>
+          <td class="center"><strong>25</strong></td>
+        </tr>
+        <tr>
+          <td class="center">10</td>
+          <td class="mono">j0WzkPCjrNw</td>
+          <td>Kampus</td>
+          <td>Agusleo Halim</td>
+          <td>7 Master PROMPT buat lewatin 99% Orang dengan AI (ChatGPT)</td>
+          <td class="center"><strong>21</strong></td>
+        </tr>
+        <tr>
+          <td class="center">11</td>
+          <td class="mono">WLmY9icEOQk</td>
+          <td>Kampus &amp; Kerja</td>
+          <td>Fajrul Fx</td>
+          <td>Aku membuat AI dari nol.</td>
+          <td class="center"><strong>18</strong></td>
+        </tr>
+        <tr>
+          <td class="center">12</td>
+          <td class="mono">aey4xkrz7zE</td>
+          <td>Kampus &amp; Kerja</td>
+          <td>Raymond Chin</td>
+          <td>Hati-Hati Pengangguran Karena AI</td>
+          <td class="center"><strong>18</strong></td>
+        </tr>
+  </tbody>
+</table>
+
+<h2>4.2 Struktur Data yang Diperoleh</h2>
+<p>Setiap komentar yang lolos penyaringan disimpan dalam <code>data/raw_comments_anonymized.csv</code> dengan 10 atribut terstruktur (contoh nilai baris pertama: <code>comment_id=Ugw1q_lDVDLFjO_obP14AaABAg</code>, <code>published_at=2026-11-16</code>, <code>author_hash=USR_96dfcc08f1f5</code>):</p>
+<table class="data-tbl">
+  <thead>
+    <tr><th style="width:24%;">Nama Kolom</th><th style="width:14%;">Tipe Data</th><th style="width:62%;">Deskripsi Atribut</th></tr>
+  </thead>
+  <tbody>
+    <tr><td class="mono">comment_id</td><td>String</td><td>ID unik komentar YouTube untuk menjamin tidak ada duplikasi entri.</td></tr>
+    <tr><td class="mono">video_id</td><td>String</td><td>Identitas video sumber komentar (terhubung dengan <code>data/video_sources.csv</code>).</td></tr>
+    <tr><td class="mono">topic_aspect</td><td>Kategorikal</td><td>Kategori konteks isu: <em>Kampus</em>, <em>Dunia Kerja</em>, atau <em>Kampus &amp; Kerja</em>.</td></tr>
+    <tr><td class="mono">published_at</td><td>Date (ISO)</td><td>Tanggal publikasi komentar (100% terverifikasi pada rentang 2026-06-07 s/d 2026-12-07).</td></tr>
+    <tr><td class="mono">author_hash</td><td>String</td><td>Identitas akun penulis yang sudah disamarkan via SHA-256 salted hash (<code>USR_...</code>).</td></tr>
+    <tr><td class="mono">text_raw_anonymized</td><td>Teks</td><td>Teks komentar publik asli yang telah dibersihkan dari PII (email, telepon, NIK, mention).</td></tr>
+    <tr><td class="mono">like_count, is_reply</td><td>Int / Bool</td><td>Atribut dukungan interaksi (jumlah suka dan penanda apakah komentar balasan).</td></tr>
+    <tr><td class="mono">char_len, word_len</td><td>Integer</td><td>Panjang karakter dan jumlah kata awal sebagai indikator kelengkapan teks.</td></tr>
+  </tbody>
+</table>
+
+<h2>4.3 Penghapusan Duplikat, Penyaringan Spam, dan Anonimisasi Identitas</h2>
+<p>Dari <strong>1799 komentar mentah</strong> yang ditarik, diterapkan penyaringan berjenjang: (1) pembuangan 707 komentar di luar jendela 6 bulan; (2) pembuangan 213 komentar non-Bahasa Indonesia, terlalu pendek (&lt; 3 kata), atau mengandung pola spam promosi/judi online Unicode fullwidth; (3) <strong>deduplikasi</strong> berdasarkan <code>comment_id</code> dan teks lowercase ternormalisasi (4 duplikat teks dibuang saat pengumpulan, lalu disaring ulang pasca-preprocessing sehingga tersisa <strong>847 komentar unik</strong> dari 875 komentar awal); serta (4) <strong>anonimisasi di memori</strong> sebelum penulisan ke disk: nama penulis di-hash dengan <em>salted SHA-256</em> (<code>USR_&lt;12-hex&gt;</code>), sedangkan pola nomor telepon Indonesia diganti <code>&lt;PHONE&gt;</code>, email diganti <code>&lt;EMAIL&gt;</code>, angka 16 digit diganti <code>&lt;SENSITIVE_ID&gt;</code>, dan mention akun disamarkan menjadi <code>@&lt;USER&gt;</code>.</p>
+
+<div class="fig-box">
+  <img src="file:///home/sayahafidz/tugas-kuliah/uts-ams/outputs/figures/fig1_distribusi_waktu_dan_sumber.png" alt="Distribusi Waktu dan Aspek Sumber Komentar">
+  <div class="fig-cap">Gambar 1. Sebaran bulanan 847 komentar unik (Juni–Desember 2026) dan proporsi aspek isu (Dunia Kerja, Kampus &amp; Kerja, dan Kampus).</div>
+</div>
+
+<h2>4.4 Keterbatasan Proses Pengumpulan Data</h2>
+<ul>
+  <li><strong>Ketimpangan Volume Komentar per Aspek:</strong> Topik disrupsi pekerjaan dan peluang karier AI (<em>Dunia Kerja</em>) jauh lebih ramai memicu komentar panjang di YouTube Indonesia dibandingkan topik khusus mahasiswa/skripsi (<em>Kampus</em>), karena video tutorial kampus sering kali memiliki lebih sedikit komentar diskusi terbuka.</li>
+  <li><strong>Keterbatasan Akses API Resmi &amp; Timestamp Relatif:</strong> Penggunaan <code>youtube-comment-downloader</code> bergantung pada struktur antarmuka web YouTube dan konversi waktu relatif untuk beberapa komentar lama, meskipun tetap terikat batas aman 6 bulan terakhir.</li>
+  <li><strong>Representativitas Demografis:</strong> Pengguna aktif komentar YouTube cenderung merepresentasikan audiens teknologi/edukasi dan belum tentu mewakili seluruh populasi dosen atau pekerja non-digital.</li>
+</ul>
+
+<!-- SOAL 3 -->
+<h1>5. Jawaban Soal 3 — Preprocessing Data Teks (20 Poin)</h1>
+
+<h2>5.1 Tahapan Preprocessing dan Alasan Teknis Setiap Tahap</h2>
+<p>Pipeline preprocessing diimplementasikan secara modular pada <code>src/02_preprocess.py</code> dan menghasilkan pengurangan rata-rata panjang komentar dari <strong>21.39 kata</strong> menjadi <strong>12.2 token inti</strong>:</p>
+<ol>
+  <li><strong>Penanganan URL, Mention, Tagar, dan Emoji (Stage 1):</strong> URL (<code>http/https/www</code>) dan token mention (<code>@&lt;USER&gt;</code>) dihapus karena tidak membawa informasi polaritas opini dan hanya menambah noise dimensi fitur. Pada tagar (<code>#AICampus</code>), simbol <code>#</code> dibuang sementara teks katanya dipertahankan (dan dipecah jika berbentuk <em>CamelCase</em>) karena kerap memuat kata kunci isu. Emoji ekspresif yang populer dipetakan ke deskriptor Bahasa Indonesia (misalnya 👍&rarr;<code>bagus</code>, 🔥&rarr;<code>keren</code>, 😂/🤣&rarr;<code>tertawa</code>, 😡&rarr;<code>marah</code>, 😱&rarr;<code>takut</code>, 😅&rarr;<code>canggung</code>, 🤡/🙃&rarr;<code>sarkas</code>), sedangkan karakter non-ASCII dekoratif lainnya dihapus.</li>
+  <li><strong>Pembersihan Karakter, Case Folding, dan Normalisasi Elongasi (Stage 2):</strong> Seluruh huruf diubah menjadi huruf kecil (<em>case folding</em>) agar kata seperti <code>AI</code>, <code>Ai</code>, dan <code>ai</code> dipetakan ke token tunggal yang sama. Ekspresi tawa media sosial (<code>wkwkwk</code>, <code>hahaha</code>) disatukan ke token <code>tertawa</code>, pengulangan huruf berlebih (<code>baguuuusss</code> &rarr; <code>bagus</code>) diringkas, dan tanda baca serta angka berdiri sendiri dihapus.</li>
+  <li><strong>Normalisasi Kata Tidak Baku, Singkatan, dan Bahasa Gaul (Stage 3):</strong> Menggunakan kamus normalisasi khusus berisi <strong>322 entri</strong> untuk memetakan singkatan dan bahasa gaul media sosial Indonesia ke bentuk baku (misalnya <code>yg&rarr;yang</code>, <code>ga/gak/gk/nggak&rarr;tidak</code>, <code>bgt&rarr;banget</code>, <code>udah/udh&rarr;sudah</code>, <code>pake&rarr;pakai</code>, <code>cuan&rarr;untung</code>, <code>ribet&rarr;rumit</code>, <code>mager&rarr;malas</code>).</li>
+  <li><strong>Tokenisasi dan Selective Stopword Removal (Stage 4):</strong> Teks dipecah berdasarkan spasi menjadi token, lalu kata fungsi umum dari daftar 796 stopword dihapus. <strong>Keputusan desain krusial:</strong> sebanyak <strong>21 kata negasi, kontras, dan intensifier</strong> (<code>tidak</code>, <code>bukan</code>, <code>jangan</code>, <code>belum</code>, <code>tanpa</code>, <code>kurang</code>, <code>tapi</code>, <code>namun</code>, <code>padahal</code>, <code>sangat</code>, <code>banget</code>) <strong>dikecualikan dari penghapusan</strong> agar kalimat seperti <em>"tidak bagus"</em> tidak berubah menjadi <em>"bagus"</em>.</li>
+  <li><strong>Stemming Sastrawi dengan Proteksi Istilah Domain (Stage 5):</strong> Menggunakan algoritme Nazief-Adriani via pustaka <code>PySastrawi</code> (dengan <em>cache</em> 3673 token unik) untuk menyatukan kata berimbuhan ke kata dasarnya. Istilah domain penting (<code>ai</code>, <code>chatgpt</code>, <code>gemini</code>, <code>claude</code>, <code>skripsi</code>, <code>kampus</code>, <code>dosen</code>, <code>mahasiswa</code>, <code>phk</code>) dilindungi agar tidak mengalami <em>over-stemming</em>.</li>
+</ol>
+
+<h2>5.2 Contoh Teks Sebelum dan Sesudah Preprocessing (15 Sampel Nyata)</h2>
+<table class="data-tbl">
+  <thead>
+    <tr>
+      <th class="center" style="width:4%;">No</th>
+      <th style="width:14%;">Fenomena Teks</th>
+      <th style="width:32%;">Teks Sebelum Preprocessing</th>
+      <th style="width:27%;">Teks Sesudah Preprocessing</th>
+      <th style="width:23%;">Informasi Penting yang Hilang</th>
+    </tr>
+  </thead>
+  <tbody>
+    
+        <tr>
+          <td class="center">1</td>
+          <td><span class="tag-pill">URL / Tautan</span></td>
+          <td class="small-txt">Belajar bareng saya di https://belajargpt.com</td>
+          <td class="small-txt mono">ajar bareng</td>
+          <td class="small-txt">Tautan URL rujukan dihapus sehingga konteks sumber eksternal hilang.</td>
+        </tr>
+        <tr>
+          <td class="center">2</td>
+          <td><span class="tag-pill">Mention (@USER)</span></td>
+          <td class="small-txt">​ @&lt;USER&gt; gak paham konteks😂</td>
+          <td class="small-txt mono">tidak paham konteks tertawa</td>
+          <td class="small-txt">Penyebutan akun (@mention) dihapus sehingga arah interaksi balasan (siapa yang dituju) hilang. Nuansa ekspresi emoji tertentu (mis. sarkasme/ironi) disederhanakan atau terhapus.</td>
+        </tr>
+        <tr>
+          <td class="center">3</td>
+          <td><span class="tag-pill">Emoji Ekspresif</span></td>
+          <td class="small-txt">Percuma pakai AI kalau nyolong project orang lalu ganti nama dan akuin itu project yang dibikin sendiri from scratch. Raymond Raymond. ...</td>
+          <td class="small-txt mono">pakai ai nyolong project ganti nama akuin project bikin from scratch raymond raymond tertawa</td>
+          <td class="small-txt">Nuansa ekspresi emoji tertentu (mis. sarkasme/ironi) disederhanakan atau terhapus.</td>
+        </tr>
+        <tr>
+          <td class="center">4</td>
+          <td><span class="tag-pill">Huruf Kapital / CAPS</span></td>
+          <td class="small-txt">Gara gara gua bikin AI,, dunia jadi heboh; trending topic ;  &amp; juga bisa jadi Trouble   Bikin , pusing orang  Gua menyesal udah nyiptsi...</td>
+          <td class="small-txt mono">gara gara ai dunia heboh trending topic trouble pusing sesal nyiptsin ai sesal nyiptain ai kacau dunia</td>
+          <td class="small-txt">Tanda seru/tanya dihapus sehingga penekanan emosi atau nada kalimat tanya berkurang.</td>
+        </tr>
+        <tr>
+          <td class="center">5</td>
+          <td><span class="tag-pill">Bahasa Gaul / Singkatan</span></td>
+          <td class="small-txt">GK perlu blajar AI ngapain haruss takut juga buatan manusia gak ada yg sempurna</td>
+          <td class="small-txt mono">tidak blajar ai ngapain haruss takut buat manusia tidak sempurna</td>
+          <td class="small-txt">Akhiran imbuhan atau partikel penegas (sih/dong/lah) dihapus oleh stemming dan stopword, yang sedikit mereduksi nuansa gaya bicara.</td>
+        </tr>
+        <tr>
+          <td class="center">6</td>
+          <td><span class="tag-pill">Negasi Penting</span></td>
+          <td class="small-txt">Secara gak langsung udah banyak belajar sama gemini. Hal2 yang dulu gak tau informasinya. Tapi tetep harus di saring di evaluasi jng as...</td>
+          <td class="small-txt mono">tidak ajar gemini tidak informasi tapi tetep saring evaluasi jng jiplak next nyoba pakai claude</td>
+          <td class="small-txt">Akhiran imbuhan atau partikel penegas (sih/dong/lah) dihapus oleh stemming dan stopword, yang sedikit mereduksi nuansa gaya bicara.</td>
+        </tr>
+        <tr>
+          <td class="center">7</td>
+          <td><span class="tag-pill">Elongasi / Tawa Medsos</span></td>
+          <td class="small-txt">Bnguslah biyar ygkaya juga mati bersamarobot 😂😂😂mantap</td>
+          <td class="small-txt mono">bnguslah biyar ygkaya mati bersamarobot tertawa tertawa tertawa bagus</td>
+          <td class="small-txt">Nuansa ekspresi emoji tertentu (mis. sarkasme/ironi) disederhanakan atau terhapus.</td>
+        </tr>
+        <tr>
+          <td class="center">8</td>
+          <td><span class="tag-pill">Tanda Baca Emosional (!/?)</span></td>
+          <td class="small-txt">trus, rakyat kelas menengah ke bawah mau kerja apa ?</td>
+          <td class="small-txt mono">trus rakyat kelas tengah</td>
+          <td class="small-txt">Penanda kalimat tanya tidak lagi eksplisit sehingga pertanyaan netral bisa tampak seperti pernyataan.</td>
+        </tr>
+        <tr>
+          <td class="center">9</td>
+          <td><span class="tag-pill">Kontras (tapi/namun/padahal)</span></td>
+          <td class="small-txt">kamu cuma iklan tapi bukan ilmu ai kalu kamu tau ai kau harus turun ego dan harus tau ai dan cara kerja ai dan cara kerja intinya menge...</td>
+          <td class="small-txt mono">iklan tapi bukan ilmu ai kalu ai kau turun ego ai ai inti kenal dalam ai bru ai pelajarin ai bilang iklan</td>
+          <td class="small-txt">Akhiran imbuhan atau partikel penegas (sih/dong/lah) dihapus oleh stemming dan stopword, yang sedikit mereduksi nuansa gaya bicara.</td>
+        </tr>
+        <tr>
+          <td class="center">10</td>
+          <td><span class="tag-pill">Bahasa Sehari-hari / Campuran</span></td>
+          <td class="small-txt">thank you bang penjelasannya detail bgt, oh ya mau tanya sekalian, klo misal dari VPS mau pindah ke local server apakah harus setup dar...</td>
+          <td class="small-txt mono">thank you jelas detail banget oh vps pindah local server setup hermes ai agentnya backup tidak yaa</td>
+          <td class="small-txt">Penanda kalimat tanya tidak lagi eksplisit sehingga pertanyaan netral bisa tampak seperti pernyataan.</td>
+        </tr>
+        <tr>
+          <td class="center">11</td>
+          <td><span class="tag-pill">Bahasa Sehari-hari / Campuran</span></td>
+          <td class="small-txt">Setuju SMK harus di galakan dengan modernisasi alat bantu , teknologi sesuai jaman dan masa .jangan persis yg di omongin bapak benix , ...</td>
+          <td class="small-txt mono">tuju smk gala modernisasi alat bantu teknologi sesuai jaman jangan persis omongin benix jaman canggih praktek alat ...</td>
+          <td class="small-txt">Akhiran imbuhan atau partikel penegas (sih/dong/lah) dihapus oleh stemming dan stopword, yang sedikit mereduksi nuansa gaya bicara.</td>
+        </tr>
+        <tr>
+          <td class="center">12</td>
+          <td><span class="tag-pill">Bahasa Sehari-hari / Campuran</span></td>
+          <td class="small-txt">gemini chat gpt liama grok perpiexity deepseek chatboot kimi qween claude banana ai manus dola di mod semua jadi perusahaan indonesia u...</td>
+          <td class="small-txt mono">gemini chat chatgpt liama grok perpiexity deepseek chatboot kim qween claude banana ai manus dola mod usaha indones...</td>
+          <td class="small-txt">Akhiran imbuhan atau partikel penegas (sih/dong/lah) dihapus oleh stemming dan stopword, yang sedikit mereduksi nuansa gaya bicara.</td>
+        </tr>
+        <tr>
+          <td class="center">13</td>
+          <td><span class="tag-pill">Bahasa Sehari-hari / Campuran</span></td>
+          <td class="small-txt">Pahamilah.... Tuhan membuat manusia agar era tuhan itu segera berakhir... Dan manusia membuat AI agar manusia itu juga segera berakhir....</td>
+          <td class="small-txt mono">paham tuhan manusia era tuhan manusia ai manusia silsilah ana hakikat manusia penghianat era biologi transisi era m...</td>
+          <td class="small-txt">Akhiran imbuhan atau partikel penegas (sih/dong/lah) dihapus oleh stemming dan stopword, yang sedikit mereduksi nuansa gaya bicara.</td>
+        </tr>
+        <tr>
+          <td class="center">14</td>
+          <td><span class="tag-pill">Bahasa Sehari-hari / Campuran</span></td>
+          <td class="small-txt">SEMAKIN BANYAK YG MAKE AI, SEMAKIN BANYAK PULA KONSUMSI AIR BERSIH DI BUMI.   MAKIN SEDIKIT NANTI CADANGAN AIR BERSIH DUNIA.  SEMAKIN D...</td>
+          <td class="small-txt mono">pakai ai konsumsi air bersih bumi cadang air bersih dunia kering lapar manusia cipta kiamat lebih</td>
+          <td class="small-txt">Huruf kapital penuh (CAPS LOCK) dinormalisasi menjadi huruf kecil sehingga intensitas emosi/teriakan hilang.</td>
+        </tr>
+        <tr>
+          <td class="center">15</td>
+          <td><span class="tag-pill">Bahasa Sehari-hari / Campuran</span></td>
+          <td class="small-txt">Perusahaaan mutusin buat produksi byk barang dgn AI tapi karena byk phk daya beli masyarakat jadi turun, padahal Indonesia dulu jadi pa...</td>
+          <td class="small-txt mono">usah mutusin produksi barang ai tapi phk daya beli masyarakat turun padahal indonesia pasar janji nganggur beli tur...</td>
+          <td class="small-txt">Akhiran imbuhan atau partikel penegas (sih/dong/lah) dihapus oleh stemming dan stopword, yang sedikit mereduksi nuansa gaya bicara.</td>
+        </tr>
+  </tbody>
+</table>
+
+<h2>5.3 Analisis Informasi Penting yang Mungkin Hilang</h2>
+<ul>
+  <li><strong>Hilangnya Penanda Kalimat Tanya dan Nada Emosi:</strong> Penghapusan tanda tanya (<code>?</code>) dan tanda seru (<code>!</code>) serta normalisasi huruf kapital penuh (<em>CAPS LOCK</em>) membuat pertanyaan netral seperti <em>"rakyat kelas menengah ke bawah mau kerja apa ?"</em> atau teriakan peringatan emosional kehilangan intonasi aslinya.</li>
+  <li><strong>Reduksi Nuansa Sarkasme pada Emoji &amp; Partikel:</strong> Memetakan emoji 😂 menjadi <code>tertawa</code> atau menghapus partikel percakapan (<code>sih</code>, <code>kok</code>, <code>lah</code>) terkadang mengaburkan konteks sindiran/ironi (seperti komentar sarkastik terhadap AI yang dibubuhi emoji tertawa).</li>
+  <li><strong>Risiko <em>Over-Stemming</em> pada Kata Serapan/Baku:</strong> Stemmer Sastrawi masih sesekali memotong kata tertentu secara agresif (misalnya <code>perusahaan &rarr; usah</code> atau <code>belajar &rarr; ajar</code> pada tabel di atas), yang dapat membuat dua kata berbeda makna tampak serupa di ruang fitur TF-IDF.</li>
+</ul>
+
+<!-- SOAL 4 -->
+<h1>6. Jawaban Soal 4 — Pemodelan Sentimen (25 Poin)</h1>
+
+<h2>6.1 Metode Pelabelan Sentimen dan Panduan Pelabelan 3 Kelas</h2>
+<p>Karena komentar YouTube yang baru dikumpulkan belum memiliki label sentimen, kelompok menyusun pipeline pelabelan terstruktur dua tahap dalam <code>src/03_label_sentiment.py</code>:</p>
+<ol>
+  <li><strong>Pra-Pelabelan Berbasis Leksikon &amp; Aturan Kontekstual:</strong> Menggabungkan <strong>InSet Lexicon</strong> (Koto &amp; Rahmaningtyas, 2017) dengan kamus ekstensi domain AI/kampus/tempat kerja (total <strong>8423 kata</strong>). Perhitungan skor mempertimbangkan jendela negasi 2 kata (membalik bobot &times; -0.9), intensifier (&times; 1.4), serta klausa kontras setelah kata <code>tapi/namun/padahal</code> (&times; 1.4). Ambang batas kelas: <strong>Positif</strong> (&ge; 1.5), <strong>Negatif</strong> (&le; -1.5), dan <strong>Netral</strong> (-1.5 &lt; skor &lt; 1.5, atau kalimat tanya informatif murni dengan |skor| &le; 3.5).</li>
+  <li><strong>Panduan Kurasi &amp; Audit Manual Kelompok:</strong> Kelompok mengaudit secara manual <strong>95 komentar berisiko ambigu</strong> (pertanyaan teknis, kalimat kontras dua sisi, skor dekat ambang batas, dan sindiran) yang didokumentasikan pada <code>data/manual_review_overrides.csv</code>. Ditemukan <strong>28 koreksi label</strong> (tingkat kesepakatan pada subset audit = <strong>70.53%</strong>, <em>Cohen's Kappa</em> subset = <strong>0.486</strong>; kesepakatan keseluruhan dataset = <strong>96.69%</strong>, Kappa = <strong>0.950</strong>).</li>
+</ol>
+
+<p>Distribusi akhir pada <strong>847 komentar unik</strong> adalah: <strong>Negatif sebanyak 323 (38.13%)</strong>, <strong>Netral sebanyak 302 (35.66%)</strong>, dan <strong>Positif sebanyak 222 (26.21%)</strong>.</p>
+
+<div class="fig-box">
+  <img src="file:///home/sayahafidz/tugas-kuliah/uts-ams/outputs/figures/fig2_distribusi_sentimen.png" alt="Distribusi Sentimen Keseluruhan dan per Aspek">
+  <div class="fig-cap">Gambar 2. Distribusi sentimen 3 kelas secara keseluruhan (kiri) dan perbandingan proporsi sentimen antara aspek Dunia Kerja, Kampus &amp; Kerja, serta Kampus (kanan).</div>
+</div>
+
+<h2>6.2 Pembagian Data Latih/Uji dan Pencegahan Kebocoran Data (Data Leakage)</h2>
+<ul>
+  <li><strong>Stratified Train-Test Split (80:20):</strong> Dataset 847 komentar unik dibagi menjadi <strong>677 data latih (80%)</strong> dan <strong>170 data uji (20%)</strong> menggunakan <code>train_test_split(..., stratify=y, random_state=42)</code> sehingga proporsi kelas pada data uji (Negatif 65, Netral 61, Positif 44) identik dengan distribusi populasi.</li>
+  <li><strong>Tiga Lapis Pencegahan Kebocoran Data:</strong> (1) <em>Deduplikasi</em> komentar identik dan near-duplicate pasca-cleaning diselesaikan <strong>sebelum</strong> pembagian train/test agar tidak ada komentar kembar di latih dan uji; (2) Ekstraksi fitur <code>TfidfVectorizer(ngram_range=(1,2), max_features=5000, min_df=2, sublinear_tf=True)</code> dibungkus di dalam <code>sklearn.pipeline.Pipeline</code> sehingga kamus IDF (1312 fitur) hanya di-<em>fit</em> pada <code>X_train</code>; (3) Pada proses <em>5-Fold Stratified Cross-Validation</em>, transformasi TF-IDF dihitung ulang terpisah di setiap fold latih.</li>
+</ul>
+
+<h2>6.3 Perbandingan Algoritme Klasifikasi &amp; Contoh Prediksi Benar dan Salah</h2>
+<p>Ketiga model yang dibandingkan adalah <strong>Multinomial Naive Bayes</strong> (<code>alpha=1.0</code>), <strong>Support Vector Machine</strong> (<code>LinearSVC(C=1.0)</code>), dan <strong>Logistic Regression</strong> (<code>C=1.0, max_iter=1000</code>). Tabel berikut menyajikan contoh nyata prediksi benar dan salah dari masing-masing model pada data uji:</p>
+
+<table class="data-tbl">
+  <thead>
+    <tr>
+      <th style="width:14%;">Model</th>
+      <th class="center" style="width:8%;">Status</th>
+      <th style="width:36%;">Komentar Uji (Teranonimkan)</th>
+      <th class="center" style="width:10%;">Aktual</th>
+      <th class="center" style="width:10%;">Prediksi</th>
+      <th style="width:22%;">Analisis Kasus</th>
+    </tr>
+  </thead>
+  <tbody>
+    
+        <tr>
+          <td><strong>Naive Bayes</strong></td>
+          <td class="center"><span class="status-ok">Benar</span></td>
+          <td class="small-txt">Yang udah dapetin cuan dari claude ai, gabung sini</td>
+          <td class="center">Netral</td>
+          <td class="center">Netral</td>
+          <td class="small-txt">Prediksi Tepat</td>
+        </tr>
+        <tr>
+          <td><strong>Naive Bayes</strong></td>
+          <td class="center"><span class="status-ok">Benar</span></td>
+          <td class="small-txt">ga harus kerja keras, kerja cerdas supaya bisa jalan jalan</td>
+          <td class="center">Negatif</td>
+          <td class="center">Negatif</td>
+          <td class="small-txt">Prediksi Tepat</td>
+        </tr>
+        <tr>
+          <td><strong>Naive Bayes</strong></td>
+          <td class="center"><span class="status-err">Salah</span></td>
+          <td class="small-txt">Grok, Claude, chatgpt, meta gak bisa chatting 24 jam</td>
+          <td class="center">Negatif</td>
+          <td class="center">Netral</td>
+          <td class="small-txt">Negasi Kompleks</td>
+        </tr>
+        <tr>
+          <td><strong>Naive Bayes</strong></td>
+          <td class="center"><span class="status-err">Salah</span></td>
+          <td class="small-txt">kalo AI buat edit foto/video jadi sekelas hp flagship apa bang?</td>
+          <td class="center">Netral</td>
+          <td class="center">Negatif</td>
+          <td class="small-txt">Teks Pendek / Pertanyaan Minim Konteks</td>
+        </tr>
+        <tr>
+          <td><strong>SVM (LinearSVC)</strong></td>
+          <td class="center"><span class="status-ok">Benar</span></td>
+          <td class="small-txt">apakah masih work prompt nya? dan apakah ada part 2 nya?</td>
+          <td class="center">Netral</td>
+          <td class="center">Netral</td>
+          <td class="small-txt">Prediksi Tepat</td>
+        </tr>
+        <tr>
+          <td><strong>SVM (LinearSVC)</strong></td>
+          <td class="center"><span class="status-ok">Benar</span></td>
+          <td class="small-txt">jangan pemikiran bersaing eengan Ai kayak Manusiamaja Ai kau buat😮😮😮.</td>
+          <td class="center">Negatif</td>
+          <td class="center">Negatif</td>
+          <td class="small-txt">Prediksi Tepat</td>
+        </tr>
+        <tr>
+          <td><strong>SVM (LinearSVC)</strong></td>
+          <td class="center"><span class="status-err">Salah</span></td>
+          <td class="small-txt">Betol gue bikin promt sendiri,gue bikin alter ego di ai</td>
+          <td class="center">Negatif</td>
+          <td class="center">Netral</td>
+          <td class="small-txt">Bahasa Gaul / Singkatan Medsos</td>
+        </tr>
+        <tr>
+          <td><strong>SVM (LinearSVC)</strong></td>
+          <td class="center"><span class="status-err">Salah</span></td>
+          <td class="small-txt">kalau baru pertama kali belajar bertani pun kita tanya AI.... 😅</td>
+          <td class="center">Netral</td>
+          <td class="center">Negatif</td>
+          <td class="small-txt">Ambiguitas Semantik &amp; Konteks Domain</td>
+        </tr>
+        <tr>
+          <td><strong>Logistic Regression</strong></td>
+          <td class="center"><span class="status-ok">Benar</span></td>
+          <td class="small-txt">claude dan perplexity sesuai kebutuhan sesuai pemahanam gw</td>
+          <td class="center">Netral</td>
+          <td class="center">Netral</td>
+          <td class="small-txt">Prediksi Tepat</td>
+        </tr>
+        <tr>
+          <td><strong>Logistic Regression</strong></td>
+          <td class="center"><span class="status-ok">Benar</span></td>
+          <td class="small-txt">Masih work kak apalagi dengan gemini yang update terbaru sekarang ini😊</td>
+          <td class="center">Positif</td>
+          <td class="center">Positif</td>
+          <td class="small-txt">Prediksi Tepat</td>
+        </tr>
+        <tr>
+          <td><strong>Logistic Regression</strong></td>
+          <td class="center"><span class="status-err">Salah</span></td>
+          <td class="small-txt">Ai yg Bagus Buat Bacain E Book dan Jelasin dengan Detail apa ya ?</td>
+          <td class="center">Netral</td>
+          <td class="center">Positif</td>
+          <td class="small-txt">Bahasa Gaul / Singkatan Medsos</td>
+        </tr>
+        <tr>
+          <td><strong>Logistic Regression</strong></td>
+          <td class="center"><span class="status-err">Salah</span></td>
+          <td class="small-txt">Terutama para designer/arsitek. Yg masih jual mahal. Langganan gpt pro saja anda sudah lewat</td>
+          <td class="center">Positif</td>
+          <td class="center">Netral</td>
+          <td class="small-txt">Bahasa Gaul / Singkatan Medsos</td>
+        </tr>
+  </tbody>
+</table>
+
+<h2>6.4 Risiko Bias dan Ketidakseimbangan Kelas pada Dataset</h2>
+<ul>
+  <li><strong>Bias Sumber Video &amp; Algoritme Rekomendasi:</strong> Video bertema kekhawatiran PHK (seperti judul sensasional <em>"Pekerja Latih Robot Untuk Gantikan Mereka!"</em> atau <em>"Teknologi AI Hancurkan..."</em>) secara alami mengundang lebih banyak komentar emosional bernada negatif/cemas (38,13%), sehingga kelas <strong>Positif (26,21%) menjadi kelas minoritas</strong>.</li>
+  <li><strong>Dampak Ketidakseimbangan Kelas pada Model &amp; Eksperimen Mitigasi:</strong> Meskipun selisih kelas tergolong moderat (rasio 1,45 : 1), model probabilistik seperti <em>Naive Bayes</em> sangat sensitif terhadap <em>class prior</em> sehingga <em>Recall</em> kelas Positif turun hingga 31.82%. Sebagai uji mitigasi, kelompok menjalankan eksperimen pembobotan <code>class_weight='balanced'</code>: pada <strong>Logistic Regression</strong>, hal ini terbukti menaikkan <em>Macro Recall</em> dari 59.00% menjadi <strong>61.29%</strong> dan <em>Macro F1</em> dari 59.42% menjadi <strong>61.32%</strong>.</li>
+</ul>
+
+<!-- SOAL 5 -->
+<h1>7. Jawaban Soal 5 — Evaluasi, Interpretasi, dan Rekomendasi (25 Poin)</h1>
+
+<h2>7.1 Tabel Metrik Evaluasi, Perbandingan Model, dan Confusion Matrix</h2>
+<table class="data-tbl">
+  <thead>
+    <tr>
+      <th style="width:23%;">Model Klasifikasi</th>
+      <th class="center" style="width:12%;">Accuracy</th>
+      <th class="center" style="width:13%;">Macro Prec.</th>
+      <th class="center" style="width:13%;">Macro Recall</th>
+      <th class="center" style="width:13%;">Macro F1</th>
+      <th class="center" style="width:12%;">Weighted F1</th>
+      <th class="center" style="width:14%;">5-Fold CV F1</th>
+    </tr>
+  </thead>
+  <tbody>
+    
+        <tr>
+          <td><strong>Naive Bayes</strong></td>
+          <td class="center">48.24%</td>
+          <td class="center">51.29%</td>
+          <td class="center">46.05%</td>
+          <td class="center"><strong>45.15%</strong></td>
+          <td class="center">45.71%</td>
+          <td class="center">52.29% ± 3.96%</td>
+        </tr>
+        <tr class='row-best'>
+          <td><strong>SVM (LinearSVC) ★ Terbaik</strong></td>
+          <td class="center">62.94%</td>
+          <td class="center">62.37%</td>
+          <td class="center">62.10%</td>
+          <td class="center"><strong>62.01%</strong></td>
+          <td class="center">62.59%</td>
+          <td class="center">53.10% ± 1.22%</td>
+        </tr>
+        <tr>
+          <td><strong>Logistic Regression</strong></td>
+          <td class="center">60.59%</td>
+          <td class="center">62.37%</td>
+          <td class="center">59.00%</td>
+          <td class="center"><strong>59.42%</strong></td>
+          <td class="center">59.86%</td>
+          <td class="center">58.08% ± 2.56%</td>
+        </tr>
+  </tbody>
+</table>
+
+<table class="data-tbl">
+  <thead>
+    <tr>
+      <th style="width:24%;">Model</th>
+      <th style="width:16%;">Kelas Sentimen</th>
+      <th class="center" style="width:15%;">Precision</th>
+      <th class="center" style="width:15%;">Recall</th>
+      <th class="center" style="width:15%;">F1-Score</th>
+      <th class="center" style="width:15%;">Support (Uji)</th>
+    </tr>
+  </thead>
+  <tbody>
+    
+            <tr>
+              <td>Naive Bayes</td>
+              <td><strong>Negatif</strong></td>
+              <td class="center">48.57%</td>
+              <td class="center">78.46%</td>
+              <td class="center">60.00%</td>
+              <td class="center">65</td>
+            </tr>
+            <tr>
+              <td>Naive Bayes</td>
+              <td><strong>Netral</strong></td>
+              <td class="center">38.64%</td>
+              <td class="center">27.87%</td>
+              <td class="center">32.38%</td>
+              <td class="center">61</td>
+            </tr>
+            <tr>
+              <td>Naive Bayes</td>
+              <td><strong>Positif</strong></td>
+              <td class="center">66.67%</td>
+              <td class="center">31.82%</td>
+              <td class="center">43.08%</td>
+              <td class="center">44</td>
+            </tr>
+            <tr>
+              <td>SVM (LinearSVC)</td>
+              <td><strong>Negatif</strong></td>
+              <td class="center">65.33%</td>
+              <td class="center">75.38%</td>
+              <td class="center">70.00%</td>
+              <td class="center">65</td>
+            </tr>
+            <tr>
+              <td>SVM (LinearSVC)</td>
+              <td><strong>Netral</strong></td>
+              <td class="center">62.26%</td>
+              <td class="center">54.10%</td>
+              <td class="center">57.89%</td>
+              <td class="center">61</td>
+            </tr>
+            <tr>
+              <td>SVM (LinearSVC)</td>
+              <td><strong>Positif</strong></td>
+              <td class="center">59.52%</td>
+              <td class="center">56.82%</td>
+              <td class="center">58.14%</td>
+              <td class="center">44</td>
+            </tr>
+            <tr>
+              <td>Logistic Regression</td>
+              <td><strong>Negatif</strong></td>
+              <td class="center">58.62%</td>
+              <td class="center">78.46%</td>
+              <td class="center">67.11%</td>
+              <td class="center">65</td>
+            </tr>
+            <tr>
+              <td>Logistic Regression</td>
+              <td><strong>Netral</strong></td>
+              <td class="center">58.49%</td>
+              <td class="center">50.82%</td>
+              <td class="center">54.39%</td>
+              <td class="center">61</td>
+            </tr>
+            <tr>
+              <td>Logistic Regression</td>
+              <td><strong>Positif</strong></td>
+              <td class="center">70.00%</td>
+              <td class="center">47.73%</td>
+              <td class="center">56.76%</td>
+              <td class="center">44</td>
+            </tr>
+  </tbody>
+</table>
+
+<div class="fig-box">
+  <img src="file:///home/sayahafidz/tugas-kuliah/uts-ams/outputs/figures/fig4_perbandingan_metrik_model.png" alt="Perbandingan Metrik Ketiga Model">
+  <div class="fig-cap">Gambar 3. Perbandingan Accuracy, Macro Precision, Macro Recall, dan Macro F1-Score ketiga model terhadap baseline mayoritas (38.24%).</div>
+</div>
+
+<div class="fig-box">
+  <img src="file:///home/sayahafidz/tugas-kuliah/uts-ams/outputs/figures/fig5_confusion_matrices.png" alt="Confusion Matrix Ketiga Model">
+  <div class="fig-cap">Gambar 4. Confusion Matrix 3&times;3 untuk Naive Bayes, SVM (LinearSVC), dan Logistic Regression pada 170 data uji.</div>
+</div>
+
+<h2>7.2 Jawaban Pertanyaan Evaluasi Kritis</h2>
+
+<h3>1. Model mana yang terbaik, dan metrik apa yang menjadi dasar pemilihannya?</h3>
+<p>Pada evaluasi data uji (170 komentar), <strong>Support Vector Machine (<code>LinearSVC</code>) adalah model terbaik</strong> karena meraih nilai tertinggi secara konsisten pada <strong>Macro F1-Score (62.01%)</strong>, <strong>Accuracy (62.94%)</strong>, dan <strong>Macro Recall (62.10%)</strong>. Dasar utama pemilihan model adalah <strong>Macro F1-Score</strong> karena metrik ini memberikan bobot setara pada ketiga kelas (<em>Negatif, Netral, Positif</em>) tanpa memihak kelas mayoritas, sekaligus menyeimbangkan <em>Precision</em> dan <em>Recall</em>. Sebagai catatan komplementer yang penting, pada <em>5-Fold Cross-Validation</em> di data latih, <strong>Logistic Regression</strong> menunjukkan stabilitas paling tinggi (CV Macro F1 <strong>58.08% &plusmn; 2.56%</strong>), dan dengan <code>class_weight='balanced'</code> mampu mendekati SVM di angka <strong>61.32%</strong>. Keunggulan model diskriminatif linear (SVM &amp; Logistic Regression) atas Naive Bayes (45.15%) membuktikan efektivitas margin maksimum pada ruang vektor TF-IDF berdimensi tinggi (1312 fitur).</p>
+
+<h3>2. Mengapa Accuracy saja belum cukup untuk menilai kualitas model?</h3>
+<p><em>Accuracy</em> hanya mengukur rasio total prediksi benar tanpa membedakan jenis kesalahan antar kelas, sehingga rentan menimbulkan <strong>Accuracy Paradox</strong> pada dataset yang tidak seimbang. Pada data uji kami, kelas mayoritas (<em>Negatif</em>) berjumlah 65 dari 170 komentar, sehingga model naif yang memprediksi semua komentar sebagai <em>Negatif</em> sudah memperoleh <strong>Accuracy baseline 38.24%</strong> padahal gagal total mengenali opini Netral dan Positif (Macro F1 = 18,4%). Bukti konkret juga terlihat pada <strong>Naive Bayes</strong>: model ini meraih Recall sangat tinggi pada kelas mayoritas Negatif (<strong>78.46%</strong>), tetapi ambruk pada kelas Netral (Recall <strong>27.87%</strong>) dan Positif (Recall <strong>31.82%</strong>), sehingga Macro F1-nya hanya 45.15%.</p>
+
+<h3>3. Jenis teks apa yang paling sering salah diklasifikasikan?</h3>
+<p>Dari 63 kesalahan prediksi model terbaik (<code>SVM LinearSVC</code>) pada 170 data uji, analisis pola kesalahan menunjukkan distribusi penyebab berikut:</p>
+<table class="data-tbl" style="width:78%;">
+  <thead><tr><th>Kategori Penyebab Kesalahan</th><th class="center">Jumlah Kasus</th><th class="center">Proporsi Error</th></tr></thead>
+  <tbody><tr><td>Negasi Kompleks</td><td class='center'><strong>15</strong></td><td class='center'>23.8%</td></tr><tr><td>Ambiguitas Semantik &amp; Konteks Domain</td><td class='center'><strong>13</strong></td><td class='center'>20.6%</td></tr><tr><td>Bahasa Gaul / Singkatan Medsos</td><td class='center'><strong>13</strong></td><td class='center'>20.6%</td></tr><tr><td>Teks Pendek / Pertanyaan Minim Konteks</td><td class='center'><strong>12</strong></td><td class='center'>19.0%</td></tr><tr><td>Kalimat Kontras / Ambivalen</td><td class='center'><strong>8</strong></td><td class='center'>12.7%</td></tr><tr><td>Sarkasme / Ironi</td><td class='center'><strong>2</strong></td><td class='center'>3.2%</td></tr></tbody>
+</table>
+<ul>
+  <li><strong>Negasi Kompleks (15 kasus / 23,8%):</strong> Representasi TF-IDF unigram-bigram belum sepenuhnya menangkap ruang lingkup negasi lintas klausa (contoh: <em>"Grok, Claude, chatgpt, meta gak bisa chatting 24 jam"</em> terprediksi Netral padahal Negatif).</li>
+  <li><strong>Bahasa Gaul &amp; Variasi Ejaan Medsos (13 kasus / 20,6%):</strong> Kata tidak baku atau typo yang belum masuk kamus normalisasi (<code>betol</code>, <code>promt</code>, <code>pemahanam</code>) memutus kecocokan fitur saat inferensi.</li>
+  <li><strong>Ambiguitas Semantik &amp; Teks Pendek (25 kasus gabungan):</strong> Komentar singkat seperti pertanyaan atau kiasan tanpa konteks video induk (misalnya <em>"kalau baru pertama kali belajar bertani pun kita tanya AI.... 😅"</em>) sulit dibedakan antara Netral dan Negatif oleh pendekatan <em>bag-of-words</em>.</li>
+  <li><strong>Kalimat Kontras &amp; Sarkasme/Ironi (10 kasus gabungan):</strong> Kalimat bercampur pujian dan kritik (<code>tapi/namun</code>) atau sindiran sarkastik yang memakai kata positif (<em>"mantap"</em>, <em>"hebat"</em>) justru mengarahkan model linear ke polaritas berlawanan.</li>
+</ul>
+
+<h2>7.3 Insight Utama dari Distribusi Sentimen dan Rekomendasi</h2>
+<div class="fig-box">
+  <img src="file:///home/sayahafidz/tugas-kuliah/uts-ams/outputs/figures/fig3_top_kata_per_sentimen.png" alt="Top Fitur TF-IDF per Kelas Sentimen">
+  <div class="fig-cap">Gambar 5. Kata kunci TF-IDF dengan bobot koefisien tertinggi pada kelas Negatif, Netral, dan Positif dari model terbaik (SVM (LinearSVC)).</div>
+</div>
+
+<table class="data-tbl" style="width:92%;">
+  <thead>
+    <tr><th class="center" style="width:8%;">Peringkat</th><th style="width:30%;">Fitur Kelas Negatif</th><th style="width:31%;">Fitur Kelas Netral</th><th style="width:31%;">Fitur Kelas Positif</th></tr>
+  </thead>
+  <tbody><tr><td class='center'>1</td><td class='mono'>butuh (1.85)</td><td class='mono'>buka (1.48)</td><td class='mono'>senang (2.56)</td></tr><tr><td class='center'>2</td><td class='mono'>tidak (1.62)</td><td class='mono'>bingung (1.39)</td><td class='mono'>bagus (1.97)</td></tr><tr><td class='center'>3</td><td class='mono'>bahaya (1.52)</td><td class='mono'>nol (1.35)</td><td class='mono'>tertawa (1.90)</td></tr><tr><td class='center'>4</td><td class='mono'>fitnah (1.48)</td><td class='mono'>bodoh (1.29)</td><td class='mono'>bantu (1.68)</td></tr><tr><td class='center'>5</td><td class='mono'>demo (1.27)</td><td class='mono'>mksdnya (1.05)</td><td class='mono'>dukung (1.46)</td></tr><tr><td class='center'>6</td><td class='mono'>takut (1.23)</td><td class='mono'>lebih buruk (1.03)</td><td class='mono'>tertawa tertawa (1.34)</td></tr><tr><td class='center'>7</td><td class='mono'>hapus (1.23)</td><td class='mono'>ancam (1.02)</td><td class='mono'>pasang (1.31)</td></tr><tr><td class='center'>8</td><td class='mono'>canggung (1.20)</td><td class='mono'>sangat tuju (0.98)</td><td class='mono'>otomatis (1.30)</td></tr></tbody>
+</table>
+
+<ul>
+  <li><strong>Insight 1 — Dominasi Kekhawatiran &amp; Sikap Kritis (Negatif 38,13%):</strong> Sentimen negatif terutama dipicu oleh kecemasan akan PHK massal, kekhawatiran melemahnya daya pikir kritis mahasiswa, isu penyalahgunaan/fitnah digital, dan isu konsumsi sumber daya (air/energi).</li>
+  <li><strong>Insight 2 — Tingginya Sikap Pragmatis &amp; Rasa Ingin Tahu (Netral 35,66%):</strong> Lebih dari sepertiga komentar berupa pertanyaan teknis cara memakai AI (<code>Claude</code>, <code>Gemini</code>, <code>Meta AI</code>, <code>prompt</code>) dan sikap berimbang bahwa AI hanyalah alat bantu yang hasilnya tetap harus divalidasi manusia.</li>
+  <li><strong>Insight 3 — Apresiasi Nyata pada Produktivitas (Positif 26,21%):</strong> Pada komentar positif, kata kunci seperti <code>senang</code>, <code>bagus</code>, <code>bantu</code>, <code>dukung</code>, <code>otomatis</code>, dan <code>ajar</code> menonjol sebagai bukti bahwa pengguna yang sudah mempraktikkan AI merasakan percepatan kerja dan pembelajaran mandiri.</li>
+</ul>
+
+<div class="callout">
+  <strong>Rekomendasi Berbasis Bukti:</strong>
+  <ul style="margin-bottom:0;">
+    <li><strong>Untuk Perguruan Tinggi &amp; Dosen:</strong> Alihkan kebijakan dari pelarangan total menuju pedoman penggunaan AI yang etis dan transparan (seperti kewajiban deklarasi AI dan asesmen berbasis proses/lisan), agar mahasiswa tidak sekadar menyalin-tempel tugas.</li>
+    <li><strong>Untuk Perusahaan &amp; Manajemen SDM:</strong> Selenggarakan program <em>upskilling</em> praktis berbasis <em>human-in-the-loop</em> (misalnya pelatihan validasi keluaran AI dan rekayasa <em>prompt</em> untuk auditor, drafter, dan staf administrasi) guna meredam kecemasan PHK menjadi peningkatan produktivitas.</li>
+    <li><strong>Untuk Mahasiswa &amp; Pekerja:</strong> Jadikan AI generatif sebagai asisten belajar/<em>co-pilot</em> yang tetap disertai verifikasi fakta kritis, bukan pengganti penguasaan fondasi keilmuan.</li>
+  </ul>
+</div>
+
+<h2>7.4 Keterbatasan Penelitian dan Rencana Perbaikan</h2>
+<ul>
+  <li><strong>Keterbatasan:</strong> (1) Data hanya bersumber dari komentar YouTube Indonesia; (2) Pelabelan mengandalkan leksikon InSet dengan audit manual parsial (95 dari 847 sampel), sehingga masih menyisakan <em>label noise</em> pada kata bermakna ganda (misalnya kata <code>butuh</code>/<code>kosong</code> yang memengaruhi fitur SVM); (3) Representasi TF-IDF mengabaikan urutan semantik jangka panjang.</li>
+  <li><strong>Rencana Perbaikan:</strong> (1) Melakukan anotasi penuh oleh minimal 3 penilai independen dengan pengukuran <em>Fleiss' Kappa</em>; (2) Memperluas data lintas platform (X/Twitter, TikTok, dan forum mahasiswa); (3) Menggunakan model transformator pra-latih Bahasa Indonesia seperti <strong>IndoBERT</strong> atau <strong>IndoRoBERTa</strong> serta pendekatan <em>Aspect-Based Sentiment Analysis</em> (ABSA).</li>
+</ul>
+
+<!-- BAGIAN 4: SOURCE CODE & KONFIGURASI -->
+<h1>8. Source Code, Berkas Pendukung, dan Konfigurasi Utama</h1>
+<p>Seluruh kode proyek disusun secara modular agar mudah direproduksi dan diperiksa oleh dosen maupun seluruh anggota kelompok:</p>
+<table class="data-tbl">
+  <thead><tr><th style="width:30%;">Berkas / Direktori</th><th style="width:70%;">Fungsi dan Penjelasan Teknis</th></tr></thead>
+  <tbody>
+    <tr><td class="mono">config_kelompok.json</td><td>Konfigurasi terpusat identitas kelompok, pembagian peran 4 anggota, dan pernyataan penggunaan AI.</td></tr>
+    <tr><td class="mono">src/01_collect_youtube.py</td><td>Pencarian video (<code>yt-dlp</code>), pengambilan komentar terbaru (<code>youtube-comment-downloader</code>), filter ketat 6 bulan, anonimisasi PII di memori, dan deduplikasi.</td></tr>
+    <tr><td class="mono">src/02_preprocess.py</td><td>Pipeline 5 tahap preprocessing Bahasa Indonesia (URL/mention/tagar/emoji, case folding, 322 kamus slang, selective stopword, stemming Sastrawi).</td></tr>
+    <tr><td class="mono">src/03_label_sentiment.py</td><td>Integrasi InSet Lexicon + ekstensi domain (8.423 kata), negasi/kontras, penggabungan audit manual (<code>manual_review_overrides.csv</code>), dan Cohen's Kappa.</td></tr>
+    <tr><td class="mono">src/04_train_evaluate.py</td><td>Pipeline TF-IDF bebas <em>data leakage</em>, Stratified 80:20 split, 5-Fold CV, pelatihan Naive Bayes/LinearSVC/LogReg, eksperimen <code>balanced</code>, dan pembangkitan 6 grafik 300 DPI.</td></tr>
+    <tr><td class="mono">notebooks/UTS_AMS_...ipynb</td><td>Jupyter Notebook interaktif ter-eksekusi penuh yang memuat seluruh alur eksperimen dan output sel.</td></tr>
+    <tr><td class="mono">src/05_generate_report.py &amp; src/06_generate_presentation.py</td><td>Generator otomatis Laporan PDF (WeasyPrint) dan Slide Presentasi PowerPoint (<code>python-pptx</code>) berbasis data keluaran nyata.</td></tr>
+  </tbody>
+</table>
+
+<h3>Cuplikan Kode Inti 1 — Anonimisasi PII &amp; Filter Waktu 6 Bulan (<code>src/01_collect_youtube.py</code>)</h3>
+<pre class="code-box">def hash_author(author_name: str) -&gt; str:
+    raw = (author_name or "unknown").strip().encode("utf-8")
+    digest = hashlib.sha256(ANONYMIZE_SALT.encode("utf-8") + raw).hexdigest()[:12]
+    return f"USR_{digest}"
+
+def anonymize_text(text: str) -&gt; str:
+    cleaned = EMAIL_REGEX.sub("&lt;EMAIL&gt;", text)
+    cleaned = PHONE_REGEX.sub("&lt;PHONE&gt;", cleaned)
+    cleaned = NIK_REGEX.sub("&lt;SENSITIVE_ID&gt;", cleaned)
+    cleaned = MENTION_REGEX.sub("@&lt;USER&gt;", cleaned)
+    return cleaned.strip()</pre>
+
+<h3>Cuplikan Kode Inti 2 — Pipeline TF-IDF Bebas Data Leakage (<code>src/04_train_evaluate.py</code>)</h3>
+<pre class="code-box">X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.20, random_state=42, stratify=y
+)
+pipelines = {
+    "Naive Bayes": Pipeline([("tfidf", make_tfidf()), ("clf", MultinomialNB(alpha=1.0))]),
+    "SVM (LinearSVC)": Pipeline([("tfidf", make_tfidf()), ("clf", LinearSVC(C=1.0, random_state=42))]),
+    "Logistic Regression": Pipeline([("tfidf", make_tfidf()), ("clf", LogisticRegression(C=1.0, max_iter=1000, random_state=42))]),
+}</pre>
+
+<!-- BAGIAN 5: BUKTI PENGUJIAN -->
+<h1>9. Bukti Pengujian dan Tangkapan Layar</h1>
+<p>Seluruh skrip dijalankan di lingkungan virtual Python terisolasi (<code>.venv</code>) pada tanggal 7 Desember 2026 tanpa kesalahan (<em>exit code 0</em>). Gambar berikut menampilkan tangkapan keluaran terminal nyata dari eksekusi <code>src/04_train_evaluate.py</code> beserta verifikasi statistik dataset, pembagian train/test, skor 5-Fold CV, dan evaluasi pada data uji.</p>
+
+<div class="fig-box">
+  <img src="file:///home/sayahafidz/tugas-kuliah/uts-ams/outputs/figures/fig6_bukti_terminal_pengujian.png" alt="Bukti Keluaran Terminal Pengujian Model">
+  <div class="fig-cap">Gambar 6. Bukti keluaran terminal eksekusi pelatihan dan evaluasi model (<code>outputs/execution_log.txt</code>).</div>
+</div>
+
+<!-- BAGIAN 6: DAFTAR PUSTAKA -->
+<h1>10. Daftar Pustaka</h1>
+<ol>
+  <li>Bird, S., Klein, E., &amp; Loper, E. (2009). <em>Natural Language Processing with Python</em>. O'Reilly Media.</li>
+  <li>International Labour Organization (ILO). (2025). <em>Generative AI and Jobs: A Refined Global Index of Occupational Exposure</em>. International Labour Office.</li>
+  <li>Jurafsky, D., &amp; Martin, J. H. (2024). <em>Speech and Language Processing</em> (3rd ed. draft). Stanford University.</li>
+  <li>Koto, F., &amp; Rahmaningtyas, G. Y. (2017). InSet Lexicon: Evaluation of a Word List for Indonesian Sentiment Analysis in Microblogs. <em>2017 International Conference on Asian Language Processing (IALP)</em>, 391–394. IEEE.</li>
+  <li>Liu, B. (2012). <em>Sentiment Analysis and Opinion Mining</em>. Synthesis Lectures on Human Language Technologies, Morgan &amp; Claypool Publishers.</li>
+  <li>Pedregosa, F., Varoquaux, G., Gramfort, A., et al. (2011). Scikit-learn: Machine Learning in Python. <em>Journal of Machine Learning Research</em>, 12, 2825–2830.</li>
+  <li>Tala, F. Z. (2003). <em>A Study of Stemming Effects on Information Retrieval in Bahasa Indonesia</em>. Master's Thesis, Institute for Logic, Language and Computation, Universiteit van Amsterdam.</li>
+  <li>UNESCO. (2023). <em>Guidance for Generative AI in Education and Research</em>. United Nations Educational, Scientific and Cultural Organization.</li>
+</ol>
+
+<!-- BAGIAN 7: KESIMPULAN DAN REFLEKSI -->
+<h1>11. Kesimpulan dan Refleksi</h1>
+<p>Proyek ini berhasil mengimplementasikan alur lengkap analisis media sosial pada <strong>847 komentar publik YouTube berbahasa Indonesia</strong> periode 6 bulan terakhir (7 Juni – 7 Desember 2026) mengenai penggunaan AI generatif di kampus dan tempat kerja. Sebaran sentimen publik didominasi oleh kekhawatiran dan kritik sebesar <strong>38.13%</strong>, diikuti sikap netral/pragmatis <strong>35.66%</strong>, dan optimisme produktivitas <strong>26.21%</strong>. Pada pemodelan klasifikasi berbasis TF-IDF yang bebas <em>data leakage</em>, <strong>SVM (LinearSVC)</strong> menghasilkan performa terbaik dengan <em>Macro F1-Score</em> <strong>62.01%</strong> dan <em>Accuracy</em> <strong>62.94%</strong>, jauh melampaui baseline kelas mayoritas (38.24%).</p>
+<p><strong>Refleksi Kelompok:</strong> Tantangan terbesar dalam analisis teks media sosial Bahasa Indonesia bukan terletak pada kerumitan melatih algoritme, melainkan pada pembersihan spam terselubung, normalisasi bahasa gaul yang dinamis, pelestarian kata negasi selama preprocessing, serta keterbatasan leksikon dalam menangkap konteks kalimat tanya dan sindiran. Pembagian peran yang terstruktur memungkinkan setiap anggota memahami secara utuh mulai dari etika pengumpulan data hingga evaluasi kritis model pembelajaran mesin.</p>
+
+</body>
+</html>

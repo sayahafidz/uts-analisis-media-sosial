@@ -1,0 +1,33 @@
+{
+  "rows_input": 875,
+  "rows_after_clean_and_dedup": 847,
+  "dropped_empty_or_clean_duplicate": 28,
+  "slang_dictionary_size": 322,
+  "stopwords_count": 796,
+  "protected_negation_words": [
+    "banget",
+    "belum",
+    "bukan",
+    "jangan",
+    "kurang",
+    "lebih",
+    "meskipun",
+    "namun",
+    "padahal",
+    "paling",
+    "sangat",
+    "sekali",
+    "tak",
+    "tanpa",
+    "tapi",
+    "terlalu",
+    "tetapi",
+    "tiada",
+    "tidak",
+    "walau",
+    "walaupun"
+  ],
+  "stem_cache_unique_tokens": 3673,
+  "avg_tokens_before": 21.39,
+  "avg_tokens_after": 12.2
+}
